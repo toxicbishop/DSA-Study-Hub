@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.5",
     "@types/react": "^18.3.5",
