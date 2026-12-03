@@ -28,7 +28,7 @@ COPY server/ ./server/
 
 # Set environment to production
 ENV NODE_ENV=production
-ENV PORT=5000
+ENV PORT=5001
 
 # Set the working directory to the server folder
 WORKDIR /app/server
@@ -40,11 +40,11 @@ RUN chown -R nodejs:nodejs /app
 USER nodejs
 
 # Expose the API port (as defined in your docker-compose.yml)
-EXPOSE 5000
+EXPOSE 5001
 
 # Health check to ensure the API is responding
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
-    CMD node -e "require('http').get('http://localhost:5000/api/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1))" || exit 1
+  CMD node -e "require('http').get('http://localhost:5001/api/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1))" || exit 1
 
 # Start the Express server
 CMD ["node", "index.js"]

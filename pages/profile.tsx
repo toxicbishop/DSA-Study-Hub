@@ -3,8 +3,11 @@ import { GetServerSidePropsContext } from 'next';
 import { parseCookies } from 'nookies';
 import { GoogleUser } from '../src/components/GoogleAuth';
 import { SEO } from '../src/components/SEO';
+import { useState } from 'react';
 
 export default function Profile({ user }: { user: GoogleUser | null }) {
+  const [currentUser, setCurrentUser] = useState(user);
+
   return (
     <>
       <SEO 
@@ -12,7 +15,7 @@ export default function Profile({ user }: { user: GoogleUser | null }) {
         description="Manage your DSA Study Hub account settings, saved progress, and preferences." 
         noindex 
       />
-      <ProfileView user={user} onUpdate={() => {}} />
+      <ProfileView user={currentUser} onUpdate={setCurrentUser} />
     </>
   );
 }
@@ -21,7 +24,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cookies = parseCookies(context);
   let user = null;
   try {
-    const res = await fetch(`${process.env.API_URL || "http://localhost:5001"}/api/users/me`, {
+    const res = await fetch(`${process.env.API_URL || "http://localhost:5001"}/api/auth/me`, {
       headers: {
         cookie: context.req.headers.cookie || "",
         "X-XSRF-TOKEN": cookies["XSRF-TOKEN"] || "",
@@ -29,7 +32,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       credentials: "include",
     });
     if (res.ok) {
-      user = await res.json();
+      const data = await res.json();
+      user = data.success ? data.user : null;
     }
   } catch {
     // ignore

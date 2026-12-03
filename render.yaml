@@ -2,7 +2,7 @@ services:
   - type: web
     name: dsa-api
     runtime: docker
-    dockerfilePath: ./Dockerfile.api
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     plan: starter
     healthCheckPath: /api/health
@@ -25,6 +25,18 @@ services:
         sync: false
       - key: SESSION_SECRET
         sync: false
+      - key: REFRESH_SECRET
+        sync: false
+      - key: COOKIE_SECRET
+        sync: false
+      - key: ADMIN_JWT_SECRET
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
 
   - type: pserv
     name: dsa-executor
@@ -41,3 +53,25 @@ services:
         value: 5000
       - key: MAX_OUTPUT_BYTES
         value: 65536
+      - key: MAX_CODE_BYTES
+        value: 262144
+
+  - type: worker
+    name: dsa-notification
+    runtime: docker
+    dockerfilePath: ./Dockerfile.notification
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: KAFKA_BROKERS
+        sync: false
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_PORT
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
