@@ -6,9 +6,25 @@ const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
-// Validate CRITICAL environment variables before anything else
-if (!process.env.MONGO_URI) {
-  console.error("❌ FATAL ERROR: MONGO_URI is not defined.");
+// Validate critical environment variables before anything else.
+const requiredEnv = ["MONGO_URI"];
+if (process.env.NODE_ENV === "production") {
+  requiredEnv.push(
+    "JWT_SECRET",
+    "REFRESH_SECRET",
+    "COOKIE_SECRET",
+    "SESSION_SECRET",
+    "ADMIN_PASSWORD",
+    "ADMIN_JWT_SECRET",
+    "API_KEY",
+    "ALLOWED_ORIGINS",
+    "FRONTEND_URL",
+  );
+}
+
+const missingEnv = requiredEnv.filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+  console.error(`❌ FATAL ERROR: Missing environment variables: ${missingEnv.join(", ")}`);
   process.exit(1);
 }
 

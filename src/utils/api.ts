@@ -26,7 +26,6 @@ export async function secureFetch(url: string, options: RequestInit = {}) {
     headers,
   };
 
-  console.log("[secureFetch] Requesting:", requestUrl, defaultOptions);
   let response;
   try {
     response = await fetch(requestUrl, defaultOptions);

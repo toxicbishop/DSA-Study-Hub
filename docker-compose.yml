@@ -9,6 +9,8 @@ services:
         condition: service_started
       kafka:
         condition: service_started
+      executor:
+        condition: service_started
     ports:
       - "5001:5001"  # Changed to match 5001 in your .env.example
     env_file:
@@ -18,6 +20,7 @@ services:
       - NODE_ENV=production
       - MONGO_URI=mongodb://mongodb:27017/dsa_study_hub
       - KAFKA_BROKERS=kafka:9092
+      - EXECUTOR_URL=http://executor:6000
     restart: unless-stopped
     healthcheck:
       # Updated port to 5001
@@ -39,6 +42,40 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  executor:
+    container_name: dsa-executor
+    build:
+      context: .
+      dockerfile: Dockerfile.executor
+    environment:
+      - PORT=6000
+      - EXEC_TIMEOUT_MS=5000
+      - MAX_OUTPUT_BYTES=65536
+      - MAX_CODE_BYTES=262144
+    expose:
+      - "6000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:6000/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  notification:
+    container_name: dsa-notification
+    build:
+      context: .
+      dockerfile: Dockerfile.notification
+    env_file:
+      - ./server/.env
+    environment:
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      kafka:
+        condition: service_started
+    restart: unless-stopped
 
   mongodb:
     image: mongo:6-jammy

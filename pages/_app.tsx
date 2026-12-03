@@ -69,7 +69,7 @@ function MyApp({ Component, pageProps }: AppProps) {
 
     const checkAuth = async () => {
       try {
-        const res = await secureFetch("/api/auth/me");
+        const res = await secureFetch("/api/proxy/auth/me");
         const data = await res.json();
         if (data.success && data.user) {
           setUser(data.user);
