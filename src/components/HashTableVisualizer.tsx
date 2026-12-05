@@ -75,13 +75,13 @@ export default function HashTableVisualizer() {
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl text-gray-900 dark:text-white dark:font-display dark:font-display font-mono">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-cyan-500/20 shadow-sheet dark:backdrop-blur-xl rounded-md text-foreground dark:font-display dark:font-display font-mono">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-md text-white">
           <Hash size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display font-sans">
+          <h3 className="text-xl font-bold tracking-tight text-foreground dark:font-display dark:font-display font-sans">
             Program 12: Hash Table collision resolution (Linear Probing)
           </h3>
           <p className="text-sm text-gray-500 dark:text-gray-400 font-sans">
@@ -101,7 +101,7 @@ export default function HashTableVisualizer() {
                 value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
                 placeholder="Key (e.g. 25)"
-                className="flex-grow min-w-[120px] px-3 py-2 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 text-xs font-semibold"
+                className="flex-grow min-w-[120px] px-3 py-2 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 text-xs font-semibold"
               />
               <button
                 onClick={insertKey}
@@ -131,7 +131,7 @@ export default function HashTableVisualizer() {
           <span className="font-extrabold uppercase text-cyan-500 dark:text-cyan-400 tracking-wider font-sans">
             Hash Trace Logger
           </span>
-          <div className="h-28 overflow-y-auto font-mono text-[10px] space-y-1 bg-white dark:bg-gray-950 p-3 rounded-lg border border-gray-200 dark:border-gray-900 mt-2">
+          <div className="h-28 overflow-y-auto font-mono text-[10px] space-y-1 bg-card p-3 rounded-lg border border-gray-200 dark:border-gray-900 mt-2">
             {logs.map((log, i) => (
               <div key={i} className="text-gray-700 dark:text-gray-300">
                 &gt; {log}
@@ -147,8 +147,8 @@ export default function HashTableVisualizer() {
           const isActive = activeCell === idx;
           const isProbed = probedCells.includes(idx);
 
-          let border = 'border-gray-200 dark:border-cyan-500/20 bg-white dark:bg-gray-950/20';
-          let textColor = 'text-gray-900 dark:text-white dark:font-display dark:font-display';
+          let border = 'border-gray-200 dark:border-cyan-500/20 bg-card';
+          let textColor = 'text-foreground dark:font-display dark:font-display';
 
           if (isActive) {
             border = 'border-green-500 bg-green-500/10 scale-105';

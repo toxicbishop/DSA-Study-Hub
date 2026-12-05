@@ -8,7 +8,7 @@ export default function CookiesPage() {
         title="Cookie Policy" 
         description="Learn how DSA Study Hub uses cookies and your options regarding them." 
       />
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="pt-12 pb-20 px-4 min-h-screen">
         <CookiesView />
       </section>
     </>

@@ -85,14 +85,14 @@ export default function LinkedListVisualizer({ initialIsDLL = false }: LinkedLis
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl text-gray-900 dark:text-white dark:font-display dark:font-display">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-cyan-500/20 shadow-sheet dark:backdrop-blur-xl rounded-md text-foreground dark:font-display dark:font-display">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+          <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-md text-white">
             <Network size={24} />
           </div>
           <div>
-            <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
+            <h3 className="text-xl font-bold tracking-tight text-foreground dark:font-display dark:font-display">
               Program {isDLL ? '8: Doubly' : '7: Singly'} Linked List
             </h3>
             <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -128,7 +128,7 @@ export default function LinkedListVisualizer({ initialIsDLL = false }: LinkedLis
                 value={usn}
                 onChange={(e) => setUsn(e.target.value.toUpperCase())}
                 placeholder="1RV21CS001"
-                className="w-full px-3 py-1.5 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 text-xs font-semibold"
+                className="w-full px-3 py-1.5 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 text-xs font-semibold"
               />
             </div>
             <div>
@@ -138,7 +138,7 @@ export default function LinkedListVisualizer({ initialIsDLL = false }: LinkedLis
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Student Name"
-                className="w-full px-3 py-1.5 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 text-xs font-semibold"
+                className="w-full px-3 py-1.5 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 text-xs font-semibold"
               />
             </div>
             <div>
@@ -146,7 +146,7 @@ export default function LinkedListVisualizer({ initialIsDLL = false }: LinkedLis
               <select
                 value={branch}
                 onChange={(e) => setBranch(e.target.value)}
-                className="w-full px-3 py-1.5 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none text-xs font-semibold"
+                className="w-full px-3 py-1.5 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none text-xs font-semibold"
               >
                 {['CSE', 'ISE', 'ECE', 'ME', 'CIVIL'].map((b) => (
                   <option key={b} value={b}>
@@ -194,7 +194,7 @@ export default function LinkedListVisualizer({ initialIsDLL = false }: LinkedLis
           <h4 className="font-extrabold text-sm uppercase tracking-wide mb-2 text-gray-400">
             Operations Log
           </h4>
-          <div className="h-28 overflow-y-auto font-mono text-[10px] space-y-1 bg-white dark:bg-gray-950 p-3 rounded-lg border border-gray-200 dark:border-gray-900">
+          <div className="h-28 overflow-y-auto font-mono text-[10px] space-y-1 bg-card p-3 rounded-lg border border-gray-200 dark:border-gray-900">
             {logs.map((log, i) => (
               <div key={i} className="text-gray-600 dark:text-gray-400">
                 &gt; {log}
@@ -227,7 +227,7 @@ export default function LinkedListVisualizer({ initialIsDLL = false }: LinkedLis
             return (
               <React.Fragment key={node.id}>
                 {/* Node Box */}
-                <div className="p-3 bg-white dark:bg-gray-900 border-2 border-black dark:border-white rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] shrink-0 min-w-[130px] font-mono text-[10px] leading-tight flex flex-col justify-between">
+                <div className="p-3 bg-card border-2 border-black dark:border-white rounded-md shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] shrink-0 min-w-[130px] font-mono text-[10px] leading-tight flex flex-col justify-between">
                   <div className="flex justify-between items-center mb-1 text-cyan-500 dark:text-cyan-400 font-extrabold uppercase">
                     <span>Node {index + 1}</span>
                     <span className="px-1 py-0.2 bg-cyan-500/10 text-[8px] rounded">{node.branch}</span>

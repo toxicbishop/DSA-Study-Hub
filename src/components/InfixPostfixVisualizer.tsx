@@ -177,13 +177,13 @@ export default function InfixPostfixVisualizer() {
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-cyan-500/20 shadow-sheet dark:backdrop-blur-xl rounded-md">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-md text-white">
           <RefreshCw size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
+          <h3 className="text-xl font-bold tracking-tight text-foreground dark:font-display dark:font-display">
             Program 4: Infix to Postfix Conversion
           </h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -206,7 +206,7 @@ export default function InfixPostfixVisualizer() {
         <div className="flex items-end gap-2">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="flex-1 py-3 bg-cyan-500 text-white rounded-xl font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md flex justify-center items-center gap-1.5"
+            className="flex-1 py-3 bg-cyan-500 text-white rounded-md font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md flex justify-center items-center gap-1.5"
           >
             {isPlaying ? <Pause size={14} /> : <Play size={14} />}
             {isPlaying ? 'Pause' : 'Auto Play'}
@@ -239,7 +239,7 @@ export default function InfixPostfixVisualizer() {
                     ? 'bg-cyan-500 text-white border-cyan-600 scale-110 shadow-lg'
                     : isScanned
                       ? 'bg-gray-200/50 dark:bg-gray-800/50 border-gray-300 dark:border-gray-700 text-gray-400 dark:text-gray-600'
-                      : 'bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300'
+                      : 'bg-card border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300'
                 }`}
               >
                 {char}
@@ -273,7 +273,7 @@ export default function InfixPostfixVisualizer() {
           <span className="text-xs font-extrabold uppercase text-gray-400 tracking-wider">
             Postfix Output
           </span>
-          <div className="w-full text-center py-6 px-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-cyan-500/20 font-extrabold text-xl text-cyan-500 dark:text-cyan-400 break-words min-h-[90px] mt-4 flex items-center justify-center">
+          <div className="w-full text-center py-6 px-4 bg-card rounded-md border border-gray-200 dark:border-cyan-500/20 font-extrabold text-xl text-cyan-500 dark:text-cyan-400 break-words min-h-[90px] mt-4 flex items-center justify-center">
             {currentInfo.postfix || <span className="text-sm font-medium text-gray-400">Empty</span>}
           </div>
         </div>

@@ -50,13 +50,13 @@ export default function CalendarVisualizer() {
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-cyan-500/20 shadow-sheet dark:backdrop-blur-xl rounded-md">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-md text-white">
           <Calendar size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
+          <h3 className="text-xl font-bold tracking-tight text-foreground dark:font-display dark:font-display">
             Program 1: Weekly Activity Calendar
           </h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -82,7 +82,7 @@ export default function CalendarVisualizer() {
                       type="number"
                       value={editDate}
                       onChange={(e) => setEditDate(Number(e.target.value))}
-                      className="w-10 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 text-center rounded outline-none"
+                      className="w-10 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 text-center rounded outline-none"
                     />
                   ) : item.date}
                 </span>
@@ -94,7 +94,7 @@ export default function CalendarVisualizer() {
                     value={editActivity}
                     onChange={(e) => setEditActivity(e.target.value)}
                     rows={2}
-                    className="w-full p-2 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none resize-none focus:border-cyan-500"
+                    className="w-full p-2 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none resize-none focus:border-cyan-500"
                   />
                 ) : (
                   item.activity

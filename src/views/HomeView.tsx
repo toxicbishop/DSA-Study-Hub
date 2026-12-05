@@ -1,185 +1,104 @@
-import React, { useEffect, useState } from "react";
-import { ArrowRight, Code2, Layers, GitBranch, Zap, Cpu, User } from "lucide-react";
-import { useRouter } from "next/router";
+import { ArrowDown, FileText } from "lucide-react";
 import { InteractiveRoadmap } from "../components/InteractiveRoadmap";
+import { LiveStackDemo } from "../components/LiveStackDemo";
+import { ProgramIndex } from "../components/ProgramIndex";
+import { PROGRAM_ROWS } from "../data/program-meta";
+import { NOTES } from "../data/constants";
 
-interface HomeViewProps {
-  navigateTo: (view: string) => void;
-  isNotesOpen: boolean;
-  setIsNotesOpen: (val: boolean) => void;
-  completedPrograms: string[];
-  handleProgramClick: (name: string) => void;
-}
-
-const stats = [
-  { value: "12", label: "Programs",    icon: <Layers size={14} /> },
-  { value: "6",  label: "DS Types",   icon: <GitBranch size={14} /> },
-  { value: "RT", label: "Visualizers", icon: <Zap size={14} /> },
-];
-
-
-
-/* Typewriter hook */
-function useTypewriter(text: string, speed = 40, startDelay = 900) {
-  const [displayed, setDisplayed] = useState("");
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    let i = 0;
-    const timer = setTimeout(() => {
-      const interval = setInterval(() => {
-        setDisplayed(text.slice(0, i + 1));
-        i++;
-        if (i >= text.length) { clearInterval(interval); setDone(true); }
-      }, speed);
-      return () => clearInterval(interval);
-    }, startDelay);
-    return () => clearTimeout(timer);
-  }, [text, speed, startDelay]);
-  return { displayed, done };
-}
-
-export const HomeView = ({ navigateTo, completedPrograms = [] }: HomeViewProps) => {
-  const router = useRouter();
-  
-  const { displayed, done } = useTypewriter(
-    "Visualize, implement & master core CS fundamentals in real-time.",
-    38,
-    1000
-  );
+export function HomeView({ completedPrograms: completed = [] }: { completedPrograms?: string[] }) {
+  const doneCount = PROGRAM_ROWS.filter((p) => completed.includes(p.id)).length;
+  const pct = Math.round((doneCount / PROGRAM_ROWS.length) * 100);
 
   return (
-    <main className="min-h-screen bg-cyber">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Main content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-32 text-center">
-
-        {/* Terminal badge */}
-        <div
-          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-cyan-500/22 bg-cyan-500/[0.05] mb-10 animate-fade-in"
-          style={{ animationFillMode: "both" }}
-        >
-          <Cpu size={12} className="text-cyan-400" />
-          <span className="font-code text-[10px] tracking-[0.25em] text-cyan-400 uppercase">
-            Interactive DSA Laboratory
-          </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-        </div>
-
-        {/* Heading */}
-        <div className="mb-6">
-          <h1
-            className="font-display font-black leading-[0.9] tracking-tight mb-2 animate-fade-in-up"
-            style={{ animationDelay: "0.1s", animationFillMode: "both" }}
-          >
-            <span
-              className="block text-white text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem]"
-              style={{ textShadow: "0 0 40px rgba(255,255,255,0.12)" }}
-            >
-              MASTER
-            </span>
-            <span
-              className="block text-gradient-cyan text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] mt-1"
-              style={{ filter: "drop-shadow(0 0 20px rgba(6,182,212,0.3))" }}
-            >
-              DATA STRUCTURES
-            </span>
-          </h1>
-          <h2
-            className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.2em] text-slate-500 mt-3 animate-fade-in-up"
-            style={{ animationDelay: "0.22s", animationFillMode: "both" }}
-          >
-            &amp;&nbsp;ALGORITHMS
-          </h2>
-        </div>
-
-        {/* Typewriter line */}
-        <div
-          className="flex items-center justify-center gap-2.5 mb-10 animate-fade-in-up"
-          style={{ animationDelay: "0.38s", animationFillMode: "both" }}
-        >
-          <span className="font-code text-cyan-500/60 text-sm select-none">{">"}</span>
-          <p className="font-code text-sm sm:text-base text-slate-400 max-w-lg leading-relaxed">
-            {displayed}
-            {!done && (
-              <span
-                className="inline-block w-[2px] h-[1em] bg-cyan-400 ml-0.5 align-middle"
-                style={{ animation: "flicker 0.8s step-end infinite" }}
-              />
-            )}
-          </p>
-        </div>
-
-        {/* Stats row */}
-        <div
-          className="flex flex-wrap items-center justify-center gap-3 mb-10 animate-fade-in-up"
-          style={{ animationDelay: "0.5s", animationFillMode: "both" }}
-        >
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-800/80 bg-slate-900/60 backdrop-blur-sm"
-            >
-              <span className="text-cyan-500/80">{s.icon}</span>
-              <span className="font-display text-sm font-bold text-white">{s.value}</span>
-              <span className="font-code text-[10px] text-slate-500 tracking-wider uppercase">{s.label}</span>
-            </div>
-          ))}
-          <div className="hidden sm:flex flex-wrap gap-1.5 pl-1">
-            {["Stacks", "Queues", "Trees", "Graphs", "Hash Tables"].map((tag) => (
-              <span
-                key={tag}
-                className="font-code text-[9px] tracking-widest text-slate-700 border border-slate-800 rounded px-2 py-0.5 uppercase"
+    <div className="min-h-screen grid-paper">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <section className="grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          <div className="animate-rise">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-sm border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-primary" /> BCS304 · Data Structures lab
+            </p>
+            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Learn data structures by <span className="text-primary">watching them run.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Thirteen lab programs, each with a step-by-step visualizer and the source in C, C++,
+              Python and Java.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#programs"
+                className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 font-medium text-primary-foreground transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
-                {tag}
-              </span>
+                Browse programs <ArrowDown className="size-4" />
+              </a>
+              <a
+                href="#notes"
+                className="inline-flex items-center gap-2 rounded-sm border bg-card px-5 py-3 font-medium hover:bg-muted"
+              >
+                <FileText className="size-4" /> Module notes
+              </a>
+            </div>
+            <dl className="mt-10 grid max-w-md grid-cols-3 divide-x rounded-sm border bg-card font-mono">
+              {[
+                [String(PROGRAM_ROWS.length), "programs"],
+                ["4", "languages"],
+                [`${pct}%`, "your progress"],
+              ].map(([v, l]) => (
+                <div key={l} className="px-4 py-3">
+                  <dt className="text-[11px] uppercase tracking-widest text-muted-foreground">
+                    {l}
+                  </dt>
+                  <dd className="mt-1 font-display text-2xl font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="animate-rise" style={{ animationDelay: "120ms" }}>
+            <LiveStackDemo />
+          </div>
+        </section>
+
+        <section id="programs" className="scroll-mt-20 pb-16">
+          <div className="mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Parts list</p>
+              <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">Programs</h2>
+            </div>
+            <p className="font-mono text-sm text-muted-foreground">
+              {doneCount}/{PROGRAM_ROWS.length} done
+            </p>
+          </div>
+          <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full rounded-full bg-state-done transition-[width] duration-700"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+          <ProgramIndex completed={completed} />
+        </section>
+
+        <section id="notes" className="scroll-mt-20 pb-20">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Reference</p>
+          <h2 className="mt-1 mb-5 font-display text-3xl font-semibold tracking-tight">
+            Module notes
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {NOTES.map((n, i) => (
+              <a
+                key={n.file}
+                href={`/notes/${n.file}`}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-md border bg-card p-4 shadow-sheet transition-transform hover:-translate-y-0.5"
+              >
+                <span className="font-mono text-xs text-muted-foreground">M0{i + 1} · PDF</span>
+                <p className="mt-2 font-display font-semibold group-hover:text-primary">{n.name}</p>
+              </a>
             ))}
           </div>
-        </div>
-
-        {/* CTAs */}
-        <div
-          className="flex flex-wrap items-center justify-center gap-4 animate-fade-in-up"
-          style={{ animationDelay: "0.62s", animationFillMode: "both" }}
-        >
-          <button
-            onClick={() => {
-              if (window.innerWidth < 768) {
-                document.getElementById('roadmap')?.scrollIntoView({ behavior: 'smooth' });
-              } else {
-                document.getElementById('nav-programs-btn')?.click();
-              }
-            }}
-            className="btn-cyber group relative overflow-hidden px-7 py-3 text-[11px]"
-          >
-            <Code2 size={14} className="shrink-0" />
-            Explore Programs
-            <ArrowRight size={13} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
-            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent group-hover:translate-x-full transition-transform duration-500 pointer-events-none" />
-          </button>
-
-          <button
-            onClick={() => router.push('/about')}
-            className="btn-ghost-cyber px-7 py-3 text-[11px]"
-          >
-            <User size={14} className="shrink-0" />
-            About Developer
-          </button>
-        </div>
-
-        {/* Scroll indicator */}
-        <div
-          className="mt-16 flex flex-col items-center gap-2 animate-fade-in"
-          style={{ animationDelay: "1.3s", animationFillMode: "both" }}
-        >
-          <div className="w-px h-8 bg-gradient-to-b from-transparent via-cyan-500/30 to-transparent" />
-          <span className="font-code text-[9px] tracking-[0.3em] text-slate-700 uppercase">scroll</span>
-        </div>
+        </section>
+        <InteractiveRoadmap completedPrograms={completed} />
       </div>
-      </section>
-
-      {/* Interactive Roadmap Section */}
-      <InteractiveRoadmap completedPrograms={completedPrograms} />
-    </main>
+    </div>
   );
-};
+}

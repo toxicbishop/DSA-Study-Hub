@@ -9,7 +9,7 @@ export default function KnapsackPage() {
         title="Knapsack DP Visualizer" 
         description="Learn Dynamic Programming by visualizing the 0/1 Knapsack problem with an interactive step-by-step table builder."
       />
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="pt-12 pb-20 px-4 min-h-screen">
         <KnapsackVisualizer />
       </section>
     </>

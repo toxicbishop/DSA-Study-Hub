@@ -54,17 +54,17 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 px-4">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-200 dark:border-gray-700">
+    <div className="min-h-screen flex items-center justify-center bg-card px-4">
+      <div className="max-w-md w-full bg-card rounded-md shadow-xl p-8 border border-border">
         {success ? (
           <div className="text-center space-y-4">
             <CheckCircle className="w-12 h-12 text-green-500 mx-auto" strokeWidth={3} />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Password Updated!</h2>
+            <h2 className="text-2xl font-bold text-foreground">Password Updated!</h2>
             <p className="text-gray-500">Your password has been changed successfully. You'll be redirected shortly.</p>
           </div>
         ) : (
           <>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Create New Password</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-2">Create New Password</h2>
             <p className="text-gray-500 mb-6 text-sm">Please enter a strong password to secure your account.</p>
 
             {error && (
@@ -82,7 +82,7 @@ export default function ResetPassword() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2 border border-border rounded-md bg-gray-50 dark:bg-gray-700 text-foreground focus:ring-2 focus:ring-orange-500 outline-none transition-all"
                 />
               </div>
               <div className="relative">
@@ -93,13 +93,13 @@ export default function ResetPassword() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2 border border-border rounded-md bg-gray-50 dark:bg-gray-700 text-foreground focus:ring-2 focus:ring-orange-500 outline-none transition-all"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold transition-all transform active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-md font-bold transition-all transform active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? <Loader2 className="animate-spin" size={20} /> : "Reset Your Password"}
               </button>
@@ -107,7 +107,7 @@ export default function ResetPassword() {
 
             <button
                onClick={() => router.push("/")}
-               className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500 hover:text-orange-500 transition-colors w-full"
+               className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors w-full"
             >
               <ArrowLeft size={16} /> Back to Sign In
             </button>

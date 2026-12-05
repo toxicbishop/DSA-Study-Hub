@@ -9,7 +9,7 @@ export default function SortingPage() {
         title="Sorting Algorithms Visualizer" 
         description="Visualize Bubble Sort, Merge Sort, Quick Sort, and Heap Sort with real-time animations and step-by-step logic."
       />
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="pt-12 pb-20 px-4 min-h-screen">
         <SortingVisualizer />
       </section>
     </>

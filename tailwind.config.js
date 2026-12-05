@@ -1,3 +1,6 @@
+// Tailwind v3 needs an explicit alpha slot for the Lovable theme's opacity utilities.
+const themeColor = (name) => `color-mix(in oklab, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -39,6 +42,8 @@ export default {
           950: "#083344",
         },
         accent: {
+          DEFAULT: themeColor("accent"),
+          foreground: "var(--accent-foreground)",
           50: "#fff7ed",
           100: "#ffedd5",
           200: "#fed7aa",
@@ -53,11 +58,15 @@ export default {
           depth: "#0D1424",
           card: "#0F172A",
         },
+        "state-idle": "var(--state-idle)",
+        "state-progress": themeColor("state-progress"),
+        "state-done": themeColor("state-done"),
+        "state-error": themeColor("state-error"),
         background: "var(--background)",
-        foreground: "var(--foreground)",
-        border: "var(--border)",
+        foreground: themeColor("foreground"),
+        border: themeColor("border"),
         input: "var(--input)",
-        ring: "var(--ring)",
+        ring: themeColor("ring"),
         card: {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
@@ -67,7 +76,7 @@ export default {
           foreground: "var(--popover-foreground)",
         },
         primary: {
-          DEFAULT: "var(--primary)",
+          DEFAULT: themeColor("primary"),
           foreground: "var(--primary-foreground)",
         },
         secondary: {
@@ -75,7 +84,7 @@ export default {
           foreground: "var(--secondary-foreground)",
         },
         muted: {
-          DEFAULT: "var(--muted)",
+          DEFAULT: themeColor("muted"),
           foreground: "var(--muted-foreground)",
         },
         destructive: {
@@ -84,14 +93,15 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "Consolas", "monospace"],
-        display: ["Orbitron", "sans-serif"],
+        sans: ["Instrument Sans", "system-ui", "sans-serif"],
+        mono: ["IBM Plex Mono", "Consolas", "monospace"],
+        display: ["Space Grotesk", "sans-serif"],
       },
       borderRadius: {
         button: "0.5rem",
         card: "0.75rem",
       },
+      opacity: { 15: "0.15", 35: "0.35" },
       spacing: {
         navbar: "4rem",
       },
@@ -150,6 +160,7 @@ export default {
         },
       },
       boxShadow: {
+        sheet: "var(--shadow-sheet)",
         "neon-blue": "0 0 20px rgba(37,99,235,0.5), 0 0 40px rgba(37,99,235,0.2)",
         "neon-cyan": "0 0 20px rgba(6,182,212,0.5), 0 0 40px rgba(6,182,212,0.2)",
         "neon-orange": "0 0 20px rgba(249,115,22,0.5), 0 0 40px rgba(249,115,22,0.2)",

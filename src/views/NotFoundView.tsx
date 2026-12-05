@@ -9,7 +9,7 @@ export const NotFoundView = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-500/5 rounded-full blur-[120px] -z-10" />
 
       {/* Main Content */}
-      <div className="glass-panel p-10 md:p-16 rounded-2xl border border-red-500/20 shadow-[0_0_50px_rgba(239,68,68,0.1)] relative max-w-2xl w-full">
+      <div className="glass-panel p-10 md:p-16 rounded-md border border-red-500/20 shadow-[0_0_50px_rgba(239,68,68,0.1)] relative max-w-2xl w-full">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-red-500/50 shadow-[0_0_10px_rgba(239,68,68,0.8)]" />
 
         <div className="flex justify-center mb-6">
@@ -25,11 +25,11 @@ export const NotFoundView = () => {
           </h1>
         </div>
 
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 tracking-wide">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 tracking-wide">
           SYSTEM BREACH: <span className="text-cyan-400">PAGE NOT FOUND</span>
         </h2>
 
-        <p className="text-slate-400 text-lg mb-10 max-w-md mx-auto">
+        <p className="text-muted-foreground text-lg mb-10 max-w-md mx-auto">
           The coordinates you entered lead to an empty sector. The data you're looking for has either been moved, deleted, or never existed in this timeline.
         </p>
 

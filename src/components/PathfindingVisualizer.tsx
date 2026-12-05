@@ -314,13 +314,13 @@ const PathfindingVisualizer: React.FC = () => {
   
   return (
     <div className="flex flex-col items-center w-full max-w-6xl mx-auto p-2 sm:p-4" onMouseUp={handleMouseUp}>
-        <div className="flex flex-col w-full gap-6 mb-8 glass-panel p-6 rounded-2xl">
+        <div className="flex flex-col w-full gap-6 mb-8 glass-panel p-6 rounded-md">
             <div className="flex flex-wrap gap-4 items-center justify-center">
                 <div className="flex-1 min-w-[200px]">
                     <select 
                         value={algorithm} 
                         onChange={(e) => setAlgorithm(e.target.value as 'bfs' | 'dfs' | 'astar' | 'dijkstra' | 'prim')}
-                        className="w-full p-2.5 rounded-lg border border-slate-700 bg-slate-900/50 text-cyan-100 focus:outline-none focus:border-cyan-500/50 transition-all font-code text-sm"
+                        className="w-full p-2.5 rounded-lg border border-slate-700 bg-muted text-cyan-100 focus:outline-none focus:border-cyan-500/50 transition-all font-code text-sm"
                     >
                         <option value="bfs">Breadth-First Search (O(V+E))</option>
                         <option value="dfs">Depth-First Search (O(V+E))</option>
@@ -364,7 +364,7 @@ const PathfindingVisualizer: React.FC = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-3 sm:flex sm:items-center sm:justify-center gap-2 sm:gap-6 text-[10px] sm:text-xs text-slate-400 font-code uppercase tracking-wider pt-4 border-t border-cyan-500/10">
+            <div className="grid grid-cols-3 sm:flex sm:items-center sm:justify-center gap-2 sm:gap-6 text-[10px] sm:text-xs text-muted-foreground font-code uppercase tracking-wider pt-4 border-t border-cyan-500/10">
                 <div className="flex items-center space-x-2 px-1"><div className="w-3 h-3 bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)] rounded-full"></div><span className="font-medium">Start</span></div>
                 <div className="flex items-center space-x-2 px-1"><div className="w-3 h-3 bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)] rounded-full"></div><span className="font-medium">End</span></div>
                 <div className="flex items-center space-x-2 px-1"><div className="w-3 h-3 bg-slate-700 rounded border border-slate-600"></div><span className="font-medium">Wall</span></div>
@@ -375,7 +375,7 @@ const PathfindingVisualizer: React.FC = () => {
 
         <div className="w-full overflow-x-auto pb-4 scrollbar-hide">
             <div 
-                className="grid gap-[1px] bg-slate-800 p-1 rounded-xl mx-auto min-w-max sm:min-w-0 border border-cyan-500/20"
+                className="grid gap-[1px] bg-muted p-1 rounded-md mx-auto min-w-max sm:min-w-0 border border-cyan-500/20"
                 style={{ 
                     gridTemplateColumns: `repeat(${dimensions.cols}, minmax(20px, 1fr))`,
                     width: dimensions.cols * 25 > 1200 ? 'max-content' : '100%'
@@ -394,7 +394,7 @@ const PathfindingVisualizer: React.FC = () => {
                                 node.isWall ? 'bg-slate-700 border border-slate-600 animate-pop' :
                                 node.isPath ? 'bg-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.8)] z-10 animate-path' :
                                 node.isVisited ? 'bg-cyan-500/30 border border-cyan-400/20 animate-visited' : 
-                                'bg-slate-900/80 hover:bg-slate-800/80'}
+                                'bg-muted hover:bg-slate-800/80'}
                             `}
                             style={{ width: '100%' }}
                         >

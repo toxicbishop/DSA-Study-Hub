@@ -119,19 +119,19 @@ const KnapsackVisualizer: React.FC = () => {
     return (
         <div className="flex flex-col items-center w-full max-w-7xl mx-auto p-4 animate-fade-in space-y-8">
             <div className="text-center space-y-3">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-white tracking-widest uppercase mb-2 drop-shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-widest uppercase mb-2 drop-shadow-[0_0_15px_rgba(6,182,212,0.5)]">
                     Knapsack <span className="text-cyan-400">Visualizer</span>
                 </h1>
-                <p className="text-slate-400 font-code tracking-wider text-sm">
+                <p className="text-muted-foreground font-code tracking-wider text-sm">
                     Compare DP (0/1) vs Greedy (Fractional) Knapsack algorithms.
                 </p>
             </div>
 
             <div className="flex flex-col lg:flex-row gap-8 w-full">
                 <div className="lg:w-1/3 space-y-6">
-                    <div className="glass-panel p-6 rounded-2xl">
+                    <div className="glass-panel p-6 rounded-md">
                         <div className="flex items-center justify-between mb-6 border-b border-cyan-500/10 pb-4">
-                            <h2 className="text-lg font-display tracking-widest text-white uppercase flex items-center gap-2">
+                            <h2 className="text-lg font-display tracking-widest text-foreground uppercase flex items-center gap-2">
                                 <Package className="text-cyan-400" size={18} /> Settings
                             </h2>
                             <div className="flex gap-2">
@@ -158,13 +158,13 @@ const KnapsackVisualizer: React.FC = () => {
                                 <div className="grid grid-cols-2 gap-3">
                                     <button 
                                         onClick={() => setMethod('01')}
-                                        className={`py-2 px-3 text-xs font-code uppercase tracking-wider transition-all rounded-lg border ${method === '01' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.15)]' : 'bg-slate-900/50 text-slate-400 border-transparent hover:bg-slate-800 hover:text-slate-200'}`}
+                                        className={`py-2 px-3 text-xs font-code uppercase tracking-wider transition-all rounded-lg border ${method === '01' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.15)]' : 'bg-muted text-muted-foreground border-transparent hover:bg-slate-800 hover:text-slate-200'}`}
                                     >
                                         0/1 (DP)
                                     </button>
                                     <button 
                                         onClick={() => setMethod('greedy')}
-                                        className={`py-2 px-3 text-xs font-code uppercase tracking-wider transition-all rounded-lg border ${method === 'greedy' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.15)]' : 'bg-slate-900/50 text-slate-400 border-transparent hover:bg-slate-800 hover:text-slate-200'}`}
+                                        className={`py-2 px-3 text-xs font-code uppercase tracking-wider transition-all rounded-lg border ${method === 'greedy' ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.15)]' : 'bg-muted text-muted-foreground border-transparent hover:bg-slate-800 hover:text-slate-200'}`}
                                     >
                                         Greedy (Frac)
                                     </button>
@@ -179,7 +179,7 @@ const KnapsackVisualizer: React.FC = () => {
                                 <input 
                                     type="range" min="1" max="15" value={capacity} 
                                     onChange={(e) => setCapacity(parseInt(e.target.value))}
-                                    className="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                                    className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-cyan-400"
                                 />
                             </div>
 
@@ -195,23 +195,23 @@ const KnapsackVisualizer: React.FC = () => {
                                 </div>
                                 <div className="space-y-3">
                                     {items.map((item, idx) => (
-                                        <div key={item.id} className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${selectedItems.includes(item.id) ? 'bg-cyan-500/10 border-cyan-400/50 shadow-[0_0_15px_rgba(6,182,212,0.2)]' : 'bg-slate-900/40 border-slate-800/50 hover:bg-slate-800/80'}`}>
+                                        <div key={item.id} className={`flex items-center gap-3 p-3 rounded-md border transition-all ${selectedItems.includes(item.id) ? 'bg-cyan-500/10 border-cyan-400/50 shadow-[0_0_15px_rgba(6,182,212,0.2)]' : 'bg-muted border-slate-800/50 hover:bg-slate-800/80'}`}>
                                             <span className="font-code text-[10px] text-slate-500 w-4">{idx + 1}</span>
                                             <div className="flex-1 grid grid-cols-2 gap-2">
                                                 <div className="relative">
-                                                    <span className="absolute -top-2 left-2 px-1 bg-slate-900 text-[9px] text-slate-500 font-code uppercase tracking-widest rounded">Val</span>
+                                                    <span className="absolute -top-2 left-2 px-1 bg-muted text-[9px] text-slate-500 font-code uppercase tracking-widest rounded">Val</span>
                                                     <input 
                                                         type="number" value={item.value} 
                                                         onChange={(e) => updateItem(item.id, 'value', parseInt(e.target.value))}
-                                                        className="w-full bg-slate-900/80 border border-slate-700/80 rounded p-2 text-sm font-code text-cyan-100 pt-3 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                                                        className="w-full bg-muted border border-slate-700/80 rounded p-2 text-sm font-code text-cyan-100 pt-3 focus:outline-none focus:border-cyan-500/50 transition-colors"
                                                     />
                                                 </div>
                                                 <div className="relative">
-                                                     <span className="absolute -top-2 left-2 px-1 bg-slate-900 text-[9px] text-slate-500 font-code uppercase tracking-widest rounded">Wt</span>
+                                                     <span className="absolute -top-2 left-2 px-1 bg-muted text-[9px] text-slate-500 font-code uppercase tracking-widest rounded">Wt</span>
                                                     <input 
                                                         type="number" value={item.weight} 
                                                         onChange={(e) => updateItem(item.id, 'weight', parseInt(e.target.value))}
-                                                        className="w-full bg-slate-900/80 border border-slate-700/80 rounded p-2 text-sm font-code text-cyan-100 pt-3 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                                                        className="w-full bg-muted border border-slate-700/80 rounded p-2 text-sm font-code text-cyan-100 pt-3 focus:outline-none focus:border-cyan-500/50 transition-colors"
                                                     />
                                                 </div>
                                             </div>
@@ -240,23 +240,23 @@ const KnapsackVisualizer: React.FC = () => {
                 </div>
 
                 <div className="lg:w-2/3 min-h-[500px] flex flex-col">
-                    <div className="glass-panel p-6 rounded-2xl flex-1 flex flex-col items-center justify-center overflow-x-auto">
+                    <div className="glass-panel p-6 rounded-md flex-1 flex flex-col items-center justify-center overflow-x-auto">
                         {method === '01' ? (
                             <div className="w-full">
                                 {dpTable.length > 0 ? (
                                     <table className="w-full border-collapse text-xs sm:text-sm mx-auto font-code">
                                         <thead>
                                             <tr>
-                                                <th className="p-3 border border-slate-800/50 bg-slate-900 text-slate-400 font-bold uppercase tracking-widest text-[10px]">i \ w</th>
+                                                <th className="p-3 border border-slate-800/50 bg-muted text-muted-foreground font-bold uppercase tracking-widest text-[10px]">i \ w</th>
                                                 {Array.from({ length: capacity + 1 }).map((_, w) => (
-                                                    <th key={w} className="p-3 border border-slate-800/50 bg-slate-900 text-slate-400 font-bold uppercase tracking-widest text-[10px] w-10">{w}</th>
+                                                    <th key={w} className="p-3 border border-slate-800/50 bg-muted text-muted-foreground font-bold uppercase tracking-widest text-[10px] w-10">{w}</th>
                                                 ))}
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {dpTable.map((row, i) => (
                                                 <tr key={i}>
-                                                    <td className="p-3 border border-slate-800/50 bg-slate-900 text-cyan-200/70 font-bold whitespace-nowrap text-xs">
+                                                    <td className="p-3 border border-slate-800/50 bg-muted text-cyan-200/70 font-bold whitespace-nowrap text-xs">
                                                         {i === 0 ? "Initial" : `Item ${i}`}
                                                     </td>
                                                     {row.map((val, j) => (
@@ -264,7 +264,7 @@ const KnapsackVisualizer: React.FC = () => {
                                                             key={j} 
                                                             className={`p-3 border border-slate-800/50 text-center font-mono transition-all duration-300 ${
                                                                 currentStep?.i === i && currentStep?.j === j ? 'bg-cyan-500 text-[#070B14] font-bold scale-110 z-10 shadow-[0_0_20px_rgba(6,182,212,0.8)]' : 
-                                                                dpTable[i][j] > 0 ? 'text-cyan-100 bg-slate-900/30' : 'text-slate-600 bg-slate-900/10'
+                                                                dpTable[i][j] > 0 ? 'text-cyan-100 bg-muted' : 'text-slate-600 bg-muted'
                                                             }`}
                                                         >
                                                             {val}
@@ -280,7 +280,7 @@ const KnapsackVisualizer: React.FC = () => {
                             </div>
                         ) : (
                             <div className="w-full space-y-8 p-4">
-                                <h3 className="text-xl font-display font-bold border-b border-cyan-500/20 pb-4 mb-8 flex justify-between items-center text-white">
+                                <h3 className="text-xl font-display font-bold border-b border-cyan-500/20 pb-4 mb-8 flex justify-between items-center text-foreground">
                                     Greedy Filling Strategy
                                     <span className="text-xs font-code tracking-widest text-slate-500 uppercase">Ratio = Value / Weight</span>
                                 </h3>
@@ -294,12 +294,12 @@ const KnapsackVisualizer: React.FC = () => {
                                                 </span>
                                                 <span className="text-cyan-400 font-bold text-sm">{(res.fraction * 100).toFixed(0)}% Used</span>
                                             </div>
-                                            <div className="w-full h-8 bg-slate-900/50 rounded-full overflow-hidden border border-slate-700 relative">
+                                            <div className="w-full h-8 bg-muted rounded-full overflow-hidden border border-slate-700 relative">
                                                 <div 
                                                     className="h-full bg-gradient-to-r from-cyan-600 to-cyan-400 transition-all duration-1000 ease-out shadow-[0_0_15px_rgba(6,182,212,0.5)]"
                                                     style={{ width: `${res.fraction * 100}%` }}
                                                 />
-                                                <div className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-md">
+                                                <div className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-foreground uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-md">
                                                     Profit Added: +{(res.fraction * res.item.value).toFixed(1)}
                                                 </div>
                                             </div>
@@ -311,7 +311,7 @@ const KnapsackVisualizer: React.FC = () => {
 
                                 {greedyResult.length > 0 && (
                                     <div className="mt-8 p-4 bg-cyan-500/10 border border-cyan-500/30 rounded-xl flex justify-between items-center shadow-[inset_0_0_20px_rgba(6,182,212,0.1)]">
-                                        <span className="font-code tracking-widest text-slate-400 uppercase text-xs font-bold">Total Profit:</span>
+                                        <span className="font-code tracking-widest text-muted-foreground uppercase text-xs font-bold">Total Profit:</span>
                                         <span className="text-2xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]">
                                             {greedyResult.reduce((sum, res) => sum + (res.fraction * res.item.value), 0).toFixed(2)}
                                         </span>
@@ -323,7 +323,7 @@ const KnapsackVisualizer: React.FC = () => {
 
                     {method === '01' && dpTable.length > 0 && !isVisualizing && (
                          <div className="mt-6 p-4 bg-cyan-500/10 border border-cyan-500/30 rounded-xl flex justify-between items-center animate-fade-in shadow-[0_0_30px_rgba(6,182,212,0.1)]">
-                            <span className="font-code tracking-widest text-slate-400 uppercase text-xs font-bold">Optimal Profit:</span>
+                            <span className="font-code tracking-widest text-muted-foreground uppercase text-xs font-bold">Optimal Profit:</span>
                             <span className="text-2xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]">
                                 {dpTable[items.length][capacity]}
                             </span>

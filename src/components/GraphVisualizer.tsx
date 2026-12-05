@@ -125,13 +125,13 @@ export default function GraphVisualizer() {
   const activeNodeVal = traversalList[activeIdx];
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl text-gray-900 dark:text-white dark:font-display dark:font-display">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-cyan-500/20 shadow-sheet dark:backdrop-blur-xl rounded-md text-foreground dark:font-display dark:font-display">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-md text-white">
           <Route size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
+          <h3 className="text-xl font-bold tracking-tight text-foreground dark:font-display dark:font-display">
             Program 11: Graph Operations (BFS/DFS)
           </h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -150,7 +150,7 @@ export default function GraphVisualizer() {
             <select
               value={startNode}
               onChange={(e) => setStartNode(Number(e.target.value))}
-              className="w-full p-2 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-700 rounded-lg font-bold outline-none text-xs"
+              className="w-full p-2 bg-card border border-gray-200 dark:border-gray-700 rounded-lg font-bold outline-none text-xs"
             >
               {vertices.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -182,7 +182,7 @@ export default function GraphVisualizer() {
                       className={`w-6 h-6 border flex items-center justify-center rounded transition-all ${
                         val === 1
                           ? 'bg-cyan-500 border-cyan-600 text-white font-extrabold'
-                          : 'bg-white dark:bg-gray-950 border-gray-200 dark:border-cyan-500/20 text-gray-400'
+                          : 'bg-card border-gray-200 dark:border-cyan-500/20 text-gray-400'
                       }`}
                     >
                       {val}
@@ -288,7 +288,7 @@ export default function GraphVisualizer() {
           </svg>
 
           {/* Logs */}
-          <div className="w-full p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-cyan-500/20 rounded-xl text-xs font-mono text-gray-700 dark:text-gray-300">
+          <div className="w-full p-3 bg-card border border-gray-200 dark:border-cyan-500/20 rounded-md text-xs font-mono text-gray-700 dark:text-gray-300">
             <span className="font-bold text-cyan-500 dark:text-cyan-400 mr-2 uppercase tracking-wide">STATUS:</span>
             {log}
           </div>

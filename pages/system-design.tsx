@@ -9,7 +9,7 @@ export default function SystemDesignPage() {
         title="System Design Concepts" 
         description="Master high-level system design patterns, scalability, load balancing, and architectural trade-offs."
       />
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="pt-12 pb-20 px-4 min-h-screen">
         <SystemDesign />
       </section>
     </>

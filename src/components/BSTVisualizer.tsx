@@ -219,13 +219,13 @@ export default function BSTVisualizer() {
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl text-gray-900 dark:text-white dark:font-display dark:font-display">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-cyan-500/20 shadow-sheet dark:backdrop-blur-xl rounded-md text-foreground dark:font-display dark:font-display">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-md text-white">
           <GitCommit size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
+          <h3 className="text-xl font-bold tracking-tight text-foreground dark:font-display dark:font-display">
             Program 10: Binary Search Tree (BST)
           </h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -246,7 +246,7 @@ export default function BSTVisualizer() {
                 value={insertInput}
                 onChange={(e) => setInsertInput(e.target.value)}
                 placeholder="Val"
-                className="flex-grow min-w-[60px] px-2 py-1 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg text-xs"
+                className="flex-grow min-w-[60px] px-2 py-1 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg text-xs"
               />
               <button
                 onClick={handleInsert}
@@ -266,7 +266,7 @@ export default function BSTVisualizer() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Val"
-                className="flex-grow min-w-[60px] px-2 py-1 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg text-xs"
+                className="flex-grow min-w-[60px] px-2 py-1 bg-card border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg text-xs"
               />
               <button
                 onClick={handleSearch}
@@ -319,7 +319,7 @@ export default function BSTVisualizer() {
           </svg>
 
           {/* Status logs */}
-          <div className="w-full p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-cyan-500/20 rounded-xl text-xs font-mono text-gray-700 dark:text-gray-300">
+          <div className="w-full p-3 bg-card border border-gray-200 dark:border-cyan-500/20 rounded-md text-xs font-mono text-gray-700 dark:text-gray-300">
             <span className="font-bold text-cyan-500 dark:text-cyan-400 mr-2 uppercase tracking-wide">STATUS:</span>
             {status}
           </div>

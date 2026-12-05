@@ -141,7 +141,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
   if (!user) {
     return (
       <div className="pt-32 pb-20 px-4 text-center">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h2 className="text-2xl font-bold text-foreground">
           Please sign in to view your profile.
         </h2>
       </div>
@@ -150,12 +150,12 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
 
   return (
     <section className="pt-32 pb-20 px-4 max-w-2xl mx-auto min-h-screen">
-      <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700">
+      <div className="bg-card rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700">
         {/* Header Overlay */}
         <div className="h-32 bg-gradient-to-r from-orange-400 to-orange-600 relative">
           <button
             onClick={() => setIsEditing(!isEditing)}
-            className="absolute top-4 right-4 px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-xl text-white transition-all shadow-lg flex items-center gap-2 font-medium"
+            className="absolute top-4 right-4 px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-md text-foreground transition-all shadow-lg flex items-center gap-2 font-medium"
             title={isEditing ? "Cancel" : "Edit Profile"}>
             {isEditing ? (
               <>
@@ -212,7 +212,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
               )}
             </div>
             <div className="text-center sm:text-left mt-4 sm:mb-2">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-3xl font-bold text-foreground">
                 {user.name}
               </h2>
               <p className="text-gray-500 dark:text-gray-400">
@@ -239,7 +239,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
               {/* Name */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                  <Type size={16} className="text-orange-500" /> Full Name
+                  <Type size={16} className="text-primary" /> Full Name
                 </label>
                 <input
                   type="text"
@@ -248,7 +248,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-gray-900 dark:text-white"
+                  className="w-full px-4 py-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-foreground"
                   placeholder="Enter your name"
                   required
                 />
@@ -257,7 +257,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
               {/* Username */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                  <Hash size={16} className="text-orange-500" /> Username
+                  <Hash size={16} className="text-primary" /> Username
                 </label>
                 <input
                   type="text"
@@ -266,7 +266,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
                   onChange={(e) =>
                     setFormData({ ...formData, username: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-gray-900 dark:text-white"
+                  className="w-full px-4 py-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-foreground"
                   placeholder="Choose a username"
                 />
               </div>
@@ -274,7 +274,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
               {/* Age */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                  <Calendar size={16} className="text-orange-500" /> Age
+                  <Calendar size={16} className="text-primary" /> Age
                 </label>
                 <input
                   type="number"
@@ -283,7 +283,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
                   onChange={(e) =>
                     setFormData({ ...formData, age: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-gray-900 dark:text-white"
+                  className="w-full px-4 py-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-foreground"
                   placeholder="Enter your age"
                 />
               </div>
@@ -291,7 +291,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
               {/* Email (Read-only) */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                  <Mail size={16} className="text-orange-500" /> Email Address
+                  <Mail size={16} className="text-primary" /> Email Address
                 </label>
                 <input
                   type="email"
@@ -305,7 +305,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
             {/* Profile Picture URL */}
             <div className="space-y-2">
               <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                <Image size={16} className="text-orange-500" /> Profile Picture
+                <Image size={16} className="text-primary" /> Profile Picture
                 URL
               </label>
               <input
@@ -315,7 +315,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
                 onChange={(e) =>
                   setFormData({ ...formData, picture: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-gray-900 dark:text-white"
+                className="w-full px-4 py-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-foreground"
                 placeholder="Link to an image (https://...)"
               />
             </div>
@@ -323,7 +323,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
             {/* Bio */}
             <div className="space-y-2">
               <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                <Type size={16} className="text-orange-500" /> About You
+                <Type size={16} className="text-primary" /> About You
               </label>
               <textarea
                 disabled={!isEditing}
@@ -332,7 +332,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
                 onChange={(e) =>
                   setFormData({ ...formData, bio: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-gray-900 dark:text-white resize-none"
+                className="w-full px-4 py-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 focus:ring-2 focus:ring-orange-500 outline-none transition-all disabled:opacity-70 disabled:cursor-not-allowed text-foreground resize-none"
                 placeholder="Tell us about yourself..."
               />
             </div>
@@ -342,7 +342,7 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-500/30 disabled:opacity-50 active:scale-95">
+                  className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white rounded-md font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-500/30 disabled:opacity-50 active:scale-95">
                   {isLoading ? (
                     "Saving Changes..."
                   ) : (

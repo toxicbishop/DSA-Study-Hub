@@ -48,12 +48,12 @@ export default function MagicLoginCallback({ onLogin }: { onLogin: (user: Google
   }, [token, router, onLogin]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 px-4">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-200 dark:border-gray-700 text-center">
+    <div className="min-h-screen flex items-center justify-center bg-card px-4">
+      <div className="max-w-md w-full bg-card rounded-md shadow-xl p-8 border border-border text-center">
         {status === "loading" && (
           <div className="space-y-4">
             <Loader2 className="w-12 h-12 text-blue-500 animate-spin mx-auto" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Verifying Link...</h2>
+            <h2 className="text-2xl font-bold text-foreground">Verifying Link...</h2>
             <p className="text-gray-500">Please wait while we log you in securely.</p>
           </div>
         )}
@@ -61,7 +61,7 @@ export default function MagicLoginCallback({ onLogin }: { onLogin: (user: Google
         {status === "success" && (
           <div className="space-y-4">
             <CheckCircle className="w-12 h-12 text-green-500 mx-auto" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Success!</h2>
+            <h2 className="text-2xl font-bold text-foreground">Success!</h2>
             <p className="text-gray-500">You've been logged in. Redirecting to your profile...</p>
           </div>
         )}
@@ -69,11 +69,11 @@ export default function MagicLoginCallback({ onLogin }: { onLogin: (user: Google
         {status === "error" && (
           <div className="space-y-4">
             <XCircle className="w-12 h-12 text-red-500 mx-auto" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Invalid Link</h2>
+            <h2 className="text-2xl font-bold text-foreground">Invalid Link</h2>
             <p className="text-red-500">{errorMessage}</p>
             <button
               onClick={() => router.push("/")}
-              className="mt-4 px-6 py-2 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-xl font-bold hover:bg-gray-200"
+              className="mt-4 px-6 py-2 bg-gray-100 dark:bg-gray-700 text-foreground rounded-md font-bold hover:bg-gray-200"
             >
               Go to Homepage
             </button>
