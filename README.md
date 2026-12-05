@@ -1,169 +1,71 @@
 # DSA Study Hub
 
-**Live Demo:** [https://dsa-study-hub.vercel.app](https://dsa-study-hub.vercel.app)
+DSA Study Hub is an interactive companion to the BCS304 Data Structures lab. Step through an algorithm, inspect its state, and compare the implementation in C, C++, Python, or Java. The catalog contains 13 labs, with separate entries for Programs 5A and 5B.
 
-**DSA Study Hub** is an interactive educational web application designed to help students master **Data Structures and Applications (DSA)**. It features a modern, responsive interface where users can view C source code for standard laboratory programs and run interactive simulations of those algorithms directly in the browser.
+[Open the study hub](https://dsa-study-hub.vercel.app) · [Try Tower of Hanoi](https://dsa-study-hub.vercel.app/program/program5b)
 
-![Project Status](https://img.shields.io/badge/status-active-success.svg)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/toxicbishop/DSA-Study-Hub/blob/main/LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/toxicbishop/DSA-Study-Hub)](https://github.com/toxicbishop/DSA-Study-Hub/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/toxicbishop/DSA-Study-Hub)](https://github.com/toxicbishop/DSA-Study-Hub/network)
-[![GitHub issues](https://img.shields.io/github/issues/toxicbishop/DSA-Study-Hub)](https://github.com/toxicbishop/DSA-Study-Hub/issues)
-![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?logo=mongodb&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2CA5E0?logo=docker&logoColor=white)
+![DSA Study Hub home page](public/screenshots/Home.png)
 
-## Project Previews
+## Using the hub
 
-### Landing Page
+Choose a program from the index. Each lab has a visualizer, source code, a console simulator, and a quiz. For example, open **Program 5B**, choose three disks, and press **Next** to follow the seven moves from peg A to peg C. Use **Previous** to revisit a move or **Play** to run the sequence at your chosen speed.
 
-![Landing Page](public/screenshots/Home.png)
+Mark a lab complete to update your progress and unlock topics on the roadmap. The hub saves progress in your browser and syncs it for signed-in learners. The home page also links to five module-note PDFs. The **Explore** menu includes standalone tools for sorting, pathfinding, trees and graphs, knapsack, and system design.
 
-### About Me Section
+| Program | Topic | What to trace |
+| --- | --- | --- |
+| 1 | Weekly activity calendar | Store and update a week of activities in an array of structures |
+| 2 | String pattern matching | Compare characters and replace matching substrings |
+| 3 | Stack operations | Push, pop, and test a palindrome |
+| 4 | Infix to postfix | Apply operator precedence using a stack |
+| 5A | Postfix evaluation | Push operands and apply operators |
+| 5B | Tower of Hanoi | Move disks recursively between three pegs |
+| 6 | Circular queue | Follow the front and rear indices as they wrap |
+| 7 | Singly linked list | Insert, delete, and follow next pointers |
+| 8 | Doubly linked list | Track previous and next links as nodes change |
+| 9 | Polynomials | Represent terms in a circular list, add polynomials, and evaluate them |
+| 10 | Binary search tree | Insert, search, and compare traversal orders |
+| 11 | Graph traversal | Compare breadth-first and depth-first traversal |
+| 12 | Hash table | Resolve collisions with linear probing |
 
-An integrated portfolio section to showcase My details.
-![About Me Screenshot](public/screenshots/About-Me.png)
+[Program workspace screenshot](public/screenshots/Program.png) · [About page screenshot](public/screenshots/About-Me.png)
 
-### Interactive Program Simulator
+## Run the frontend locally
 
-View C code and run simulations (like Stack Operations) instantly.
-![Program Interface Screenshot](public/screenshots/Program.png)
+Use Node.js 24, the version used in CI, and pnpm 11.7.0, the version pinned in the root package manifest.
 
-### Path Finder Visualizer
+```sh
+git clone https://github.com/toxicbishop/DSA-Study-Hub.git
+cd DSA-Study-Hub
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-Interactive Path Finder
-![Path Finder Screenshot](public/screenshots/Pathfinder.png)
+Open [localhost:3000](http://localhost:3000). The lab visualizers, code samples, quizzes, and local progress tracking run in the browser. For accounts and progress sync, start the backend as well.
 
-### Sorter Visualizer
+## Run the backend locally
 
-Interactive Sorting Algorithms Visualization
-![Sorter Screenshot](public/screenshots/Sorter.png)
+The Next.js frontend forwards API requests to an Express server. Docker Compose runs that server alongside MongoDB, Kafka, the notification worker, and the code executor. Keep the Next.js development server running separately.
 
-### Trees & Graphs
+1. Copy the root `.env.example` to `.env.local` and `server/.env.example` to `server/.env`.
+2. In `.env.local`, set `API_URL=http://localhost:5001`. Set the same locally generated `API_KEY` in both files so the frontend proxy can authenticate with the API.
+3. In `server/.env`, set `FRONTEND_URL` and `ALLOWED_ORIGINS` to `http://localhost:3000`. The example repeats these keys, so keep one definition of each. Replace the sample JWT, session, cookie, and admin credentials with your own values. Configure provider credentials for the sign-in methods you want to use.
+4. From the repository root, run `docker compose up --build -d`. Check the [API health endpoint](http://localhost:5001/api/health) and restart `pnpm dev` so Next.js picks up the environment changes.
 
-Visualizing Tree Traversals and Graph Algorithms
-![Trees Screenshot](public/screenshots/Trees.png)
+[System architecture diagram](public/diagrams/DSA-Study-Hub-System-architecture.png) · [EC2 deployment notes](docs/EC2-DEPLOYMENT-NOTES.md)
 
-### Architecture Diagrams
+## Development and contributions
 
-#### System Architecture
+The frontend uses Next.js Pages Router, React, TypeScript, and Tailwind CSS. Routes live in `pages/`, lab implementations in `src/components/`, and program source listings and quizzes in `src/data/`. The API and its services live in `server/`.
 
-![System Architecture Diagram](./public/diagrams/DSA-Study-Hub-System-architecture.png)
+| Check | Run from the repository root |
+| --- | --- |
+| Frontend lint | `pnpm run lint` |
+| Type checking | `pnpm exec tsc --noEmit` |
+| Frontend tests | `pnpm test` |
+| Production build | `pnpm run build` |
+| Backend tests | `cd server`, then `pnpm install --frozen-lockfile` and `pnpm test` using the server package’s pinned pnpm version |
 
-## Features
+To contribute a lab correction or visualization improvement, open a pull request against `master`. Include the program number and an input or sequence of steps reviewers can use to check the change. For vulnerability reports, see the [security policy](SECURITY.md).
 
-- **Interactive Program Simulators:** Visualize and interact with algorithms logic (e.g., Stack operations, Graph traversals) without needing a C compiler.
-- **Code Repository:** Access full, copy-ready C source code for 12+ standard DSA programs.
-- **Modern Cyberpunk UI/UX:**
-  - **Immersive Theming:** Fully customized sci-fi aesthetic with neon glow effects, floating background nodes, and sleek micro-animations using Tailwind CSS.
-  - **Dark/Light Mode** toggle for comfortable reading.
-  - **Responsive Design** for all devices.
-  - **Copy-to-Clipboard** functionality for all code snippets.
-  - **Custom Error Handling:** Thematic "System Breach" 404 error page to maintain immersion.
-- **Portfolio Section:** Integrated "About Me" section for instructor/student details.
-
-## Tech Stack
-
-- **Framework:** [Next.js](https://nextjs.org/) (v16, Pages Router)
-- **Frontend:** [React](https://reactjs.org/) (v19)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Backend:** [Express.js](https://expressjs.com/) with [MongoDB](https://www.mongodb.com/) (Mongoose)
-- **Message Queue:** [KafkaJS](https://kafka.js.org/)
-- **Auth:** JWT, Google OAuth, Magic Links
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Infrastructure:** Docker Compose (App + MongoDB + Kafka)
-
-## Included Programs
-
-The application includes simulations and source code for the following topics:
-
-1. **Weekly Calendar:** Struct usage and dynamic memory allocation.
-2. **String Operations:** Pattern matching and replacement.
-3. **Stack Operations:** Push, pop, and palindrome check.
-4. **Expression Conversion:** Infix to Postfix conversion.
-5. **Recursion:**
-   - **5A:** Postfix Evaluation.
-   - **5B:** Tower of Hanoi.
-6. **Circular Queue:** Array-based implementation.
-7. **Singly Linked List (SLL):** Student data management.
-8. **Doubly Linked List (DLL):** _(Placeholder)_.
-9. **Polynomials:** Addition and evaluation using Linked Lists.
-10. **Binary Search Tree (BST):** Creation, traversal (Inorder/Preorder/Postorder), and search.
-11. **Graph Algorithms:** BFS (Breadth-First Search) and DFS (Depth-First Search).
-12. **Hashing:** Hash table implementation with linear probing.
-
-## Getting Started
-
-Follow these steps to run the project locally on your machine.
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- pnpm (Performant NPM)
-
-### Installation
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/yourusername/dsa-study-hub.git
-   cd dsa-study-hub
-   ```
-
-2. **Install dependencies:**
-
-   ```bash
-   pnpm install
-   cd server && pnpm install && cd ..
-   ```
-
-3. **Set up environment variables:**
-
-   ```bash
-   cp .env.example .env
-   # Edit .env with your own credentials
-   ```
-
-4. **Run the development server:**
-
-   ```bash
-   pnpm run dev
-   ```
-
-5. **Open in Browser:**
-   Click the link shown in the terminal (usually `http://localhost:3000`) to view the app.
-
-### What I have learnt so far from this project:
-
-Our development journey with **DSA Study Hub** has been a rich learning experience, blending core algorithmics with modern full-stack practices. Here are the key technical insights and breakthroughs we've achieved:
-
-- **Hardened Security Middleware:** Learned to implement custom Next.js middleware to patch critical security vulnerabilities (such as CVE #16, #17, and #19) related to request smuggling and CSRF bypasses.
-- **Safe Multi-Language Code Execution:** Developed a secure server-side sandbox to compile and execute arbitrary user-submitted code (C, C++, Java, Python). This involved managing temporary file environments and handling `child_process` spawns with strict timeout and resource limits.
-- **Full-Stack Orchestration:** Mastered the integration of a **Next.js** (Pages Router) frontend with a persistent **Express/MongoDB** backend, utilizing **JWT-based** session management and **CSRF-seeding** for enhanced security.
-- **Interactive Algorithm Logic:** Transformed complex, static C-language data structures into dynamic, state-driven **React/TypeScript** visualizers (including Sorting, Pathfinding, Knapsack, and Tree/Graph traversal).
-- **Synergistic Visual Documentation:** Adopted a "Documentation-as-Code" approach by integrating architecture diagrams directly into the repository, ensuring system designs evolve alongside implementation.
-- **Automated Developer Storytelling:** Leveraged GitHub Metrics to showcase project impact and technical proficiency, overcoming SVG rendering challenges through streamlined workflow optimization.
-- **Advanced Thematic UI/UX Design:** Successfully built and orchestrated a cohesive, complex cyberpunk design system using Tailwind CSS. This involved engineering global ambient background animations, custom glassmorphism panels, and harmonizing color palettes (migrating off default themes to custom glowing cyan and emerald) across 15+ independent interactive visualizer components.
-
----
-
-## Contributing
-
-Contributions are welcome! If you have better C code examples or want to improve the simulations:
-
-1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the Branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
-
-## License
-
-This project is licensed under the GPL License - see the [GPL LICENSE](LICENSE) file for details.
-
----
+Licensed under the [GNU General Public License](LICENSE).
