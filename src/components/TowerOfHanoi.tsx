@@ -1,253 +1,149 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, HelpCircle } from 'lucide-react';
+import { useEffect, useId, useMemo, useState } from "react";
+import {
+  inputClass, labelClass, Panel, StatusMessage, StepControls,
+  useStudyContext, type VisualizerProps,
+} from "./HanoiControls";
 
-interface Move {
-  disk: number;
-  from: string;
-  to: string;
+type Peg = "A" | "B" | "C";
+type Move = { disk: number; from: Peg; to: Peg };
+const pegNames: Peg[] = ["A", "B", "C"];
+
+function solve(count: number): Move[] {
+  const moves: Move[] = [];
+  const visit = (n: number, from: Peg, spare: Peg, to: Peg) => {
+    if (n === 0) return;
+    visit(n - 1, from, to, spare);
+    moves.push({ disk: n, from, to });
+    visit(n - 1, spare, from, to);
+  };
+  visit(count, "A", "B", "C");
+  return moves;
 }
 
-export default function TowerOfHanoi() {
-  const [numDisks, setNumDisks] = useState(3);
-  const [moves, setMoves] = useState<Move[]>([]);
-  const [moveIdx, setMoveIdx] = useState(-1);
-  const [isPlaying, setIsPlaying] = useState(false);
+export default function TowerOfHanoi({ program, onContext }: VisualizerProps) {
+  const id = useId();
+  const [count, setCount] = useState(3);
   const [speed, setSpeed] = useState(1000);
-
-  // Representation of pegs: key = Peg name, value = array of disk sizes
-  const [pegs, setPegs] = useState<Record<string, number[]>>({
-    A: [],
-    B: [],
-    C: [],
-  });
-
-  // Calculate Hanoi moves recursively
-  const getHanoiMoves = useCallback((n: number, from: string, temp: string, to: string, list: Move[]) => {
-    if (n === 0) return;
-    getHanoiMoves(n - 1, from, to, temp, list);
-    list.push({ disk: n, from, to });
-    getHanoiMoves(n - 1, temp, from, to, list);
-  }, []);
-
-  const initSolver = useCallback(() => {
-    const list: Move[] = [];
-    getHanoiMoves(numDisks, 'A', 'B', 'C', list);
-    setMoves(list);
-    setMoveIdx(-1);
-    setIsPlaying(false);
-
-    // Initial pegs state: Peg A has disks [numDisks, ..., 1] (largest first)
-    const initialA = Array.from({ length: numDisks }, (_, i) => numDisks - i);
-    setPegs({
-      A: initialA,
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const moves = useMemo(() => solve(count), [count]);
+  const pegs = useMemo(() => {
+    const state: Record<Peg, number[]> = {
+      A: Array.from({ length: count }, (_, index) => count - index),
       B: [],
       C: [],
-    });
-  }, [getHanoiMoves, numDisks]);
-
-  useEffect(() => {
-    initSolver();
-  }, [initSolver]);
-
-  // Perform a move forward or backward
-  const applyMove = useCallback((step: number, direction: 'forward' | 'backward') => {
-    if (direction === 'forward') {
-      const move = moves[step];
-      if (!move) return;
-
-      setPegs((prev) => {
-        const fromPeg = prev[move.from].filter((d) => d !== move.disk);
-        const toPeg = [...prev[move.to], move.disk];
-        return {
-          ...prev,
-          [move.from]: fromPeg,
-          [move.to]: toPeg,
-        };
-      });
-      setMoveIdx(step);
-    } else {
-      const move = moves[step + 1]; // Move to reverse
-      if (!move) return;
-
-      setPegs((prev) => {
-        const toPeg = prev[move.to].filter((d) => d !== move.disk);
-        const fromPeg = [...prev[move.from], move.disk];
-        return {
-          ...prev,
-          [move.from]: fromPeg,
-          [move.to]: toPeg,
-        };
-      });
-      setMoveIdx(step);
-    }
-  }, [moves]);
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setInterval> | undefined;
-    if (isPlaying) {
-      timer = setInterval(() => {
-        if (moveIdx >= moves.length - 1) {
-          setIsPlaying(false);
-        } else {
-          applyMove(moveIdx + 1, 'forward');
-        }
-      }, speed);
-    }
-    return () => {
-      if (timer) clearInterval(timer);
     };
-  }, [applyMove, isPlaying, moveIdx, moves.length, speed]);
-
-  const handleStepForward = () => {
-    setIsPlaying(false);
-    if (moveIdx < moves.length - 1) {
-      applyMove(moveIdx + 1, 'forward');
+    for (const move of moves.slice(0, step)) {
+      state[move.from].pop();
+      state[move.to].push(move.disk);
     }
-  };
+    return state;
+  }, [count, moves, step]);
 
-  const handleStepBackward = () => {
-    setIsPlaying(false);
-    if (moveIdx >= 0) {
-      applyMove(moveIdx - 1, 'backward');
+  const current = moves[step - 1];
+  const complete = step === moves.length;
+  const action = current
+    ? `Move ${step}: disk ${current.disk} from ${current.from} to ${current.to}.`
+    : `Ready. Move all ${count} disks from A to C.`;
+
+  useEffect(() => {
+    if (!playing) return;
+    if (step >= moves.length) {
+      setPlaying(false);
+      return;
     }
+    const timer = setTimeout(() => setStep(value => value + 1), speed);
+    return () => clearTimeout(timer);
+  }, [playing, step, moves.length, speed]);
+
+  useStudyContext(program, onContext, complete ? `${action} Puzzle complete.` : action,
+    `Disks: ${count}; moves: ${step}/${moves.length}; interval: ${speed} ms; pegs bottom to top: A=[${pegs.A.join(", ")}], B=[${pegs.B.join(", ")}], C=[${pegs.C.join(", ")}]`);
+
+  const go = (next: number) => {
+    setPlaying(false);
+    setStep(Math.max(0, Math.min(moves.length, next)));
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl text-gray-900 dark:text-white dark:font-display dark:font-display">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
-          <HelpCircle size={24} />
-        </div>
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
-            Program 5B: Tower of Hanoi Animation
-          </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Interactive, physics-based recursion visualizer.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-        <div>
-          <label className="block text-xs font-bold uppercase text-gray-500 mb-1">Disks</label>
-          <select
-            value={numDisks}
-            onChange={(e) => setNumDisks(Number(e.target.value))}
-            className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl outline-none text-sm font-semibold"
-          >
-            {[3, 4, 5, 6].map((n) => (
-              <option key={n} value={n}>
-                {n} Disks
-              </option>
+          <label htmlFor={`${id}-count`} className={labelClass}>Disks</label>
+          <select id={`${id}-count`} className={`${inputClass} w-full`} value={count}
+            onChange={event => {
+              setCount(Number(event.target.value));
+              setStep(0);
+              setPlaying(false);
+            }}>
+            {[3, 4, 5, 6].map(value => (
+              <option key={value} value={value}>{value} disks</option>
             ))}
           </select>
         </div>
-
         <div>
-          <label className="block text-xs font-bold uppercase text-gray-500 mb-1">Interval (ms)</label>
-          <input
-            type="range"
-            min={400}
-            max={2000}
-            step={200}
-            value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
-            className="w-full accent-cyan-500 mt-2"
-          />
-          <div className="text-[10px] text-gray-400 text-right mt-1 font-mono">{speed}ms</div>
-        </div>
-
-        <div className="md:col-span-2 flex items-end gap-2">
-          <button
-            onClick={() => setIsPlaying(!isPlaying)}
-            className="flex-1 py-2.5 bg-cyan-500 text-white rounded-xl font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md flex justify-center items-center gap-1.5"
-          >
-            {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-            {isPlaying ? 'Pause' : 'Play Auto'}
-          </button>
-          <button
-            onClick={handleStepBackward}
-            disabled={moveIdx < 0}
-            className="p-2.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-700 dark:text-gray-200 disabled:opacity-50 hover:bg-gray-200 dark:hover:bg-gray-700"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            onClick={handleStepForward}
-            disabled={moveIdx >= moves.length - 1}
-            className="p-2.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-700 dark:text-gray-200 disabled:opacity-50 hover:bg-gray-200 dark:hover:bg-gray-700"
-          >
-            <ChevronRight size={16} />
-          </button>
-          <button
-            onClick={initSolver}
-            className="p-2.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-700 dark:text-gray-200 hover:text-cyan-500 dark:text-cyan-400"
-          >
-            <RotateCcw size={16} />
-          </button>
+          <label htmlFor={`${id}-speed`} className={labelClass}>Playback speed</label>
+          <select id={`${id}-speed`} className={`${inputClass} w-full`} value={speed}
+            onChange={event => setSpeed(Number(event.target.value))}>
+            <option value={1600}>Slow · 1.6 seconds</option>
+            <option value={1000}>Normal · 1 second</option>
+            <option value={400}>Fast · 0.4 seconds</option>
+          </select>
         </div>
       </div>
-
-      {/* Renders Peg layout */}
-      <div className="p-8 bg-gray-50 dark:bg-gray-950/40 rounded-2xl border border-gray-200 dark:border-cyan-500/20 mb-6 flex items-end justify-around h-64 relative">
-        {['A', 'B', 'C'].map((pegKey) => {
-          const diskList = pegs[pegKey] || [];
-          return (
-            <div key={pegKey} className="relative flex flex-col items-center w-1/3 h-full justify-end">
-              {/* Vertical Peg Shaft */}
-              <div className="absolute bottom-0 w-2.5 h-[80%] bg-gray-300 dark:bg-gray-700 rounded-t-lg -z-10" />
-
-              {/* Disk pile */}
-              <div className="flex flex-col-reverse items-center gap-0.5 w-full">
-                {diskList.map((diskSize) => {
-                  // Proportional widths
-                  const widthPercent = 25 + (diskSize / numDisks) * 60;
-                  const colors = [
-                    'bg-red-500 dark:bg-red-600',
-                    'bg-cyan-500 dark:bg-cyan-600',
-                    'bg-yellow-500 dark:bg-yellow-600',
-                    'bg-green-500 dark:bg-green-600',
-                    'bg-blue-500 dark:bg-blue-600',
-                    'bg-purple-500 dark:bg-purple-600',
-                  ];
-                  const diskColor = colors[(diskSize - 1) % colors.length];
-
-                  return (
-                    <div
-                      key={diskSize}
-                      style={{ width: `${widthPercent}%` }}
-                      className={`h-6 flex items-center justify-center text-[10px] font-bold text-white rounded-md shadow-sm transition-all duration-300 border border-black/10 ${diskColor}`}
-                    >
-                      {diskSize}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Peg Base Label */}
-              <div className="w-24 h-2 bg-gray-400 dark:bg-gray-600 rounded-full mt-1 flex items-center justify-center">
-                <span className="text-[10px] font-extrabold text-white absolute mt-6">Peg {pegKey}</span>
-              </div>
+      <StepControls playing={playing}
+        onToggle={() => {
+          if (complete) setStep(0);
+          setPlaying(value => !value);
+        }}
+        onPrevious={() => go(step - 1)} onNext={() => go(step + 1)}
+        onReset={() => go(0)} step={step} total={moves.length + 1}
+        disablePrevious={step === 0} disableNext={complete} />
+      <Panel title={`Pegs · ${step} / ${moves.length} moves`}>
+        <div className="relative h-60" role="img"
+          aria-label={pegNames.map(peg =>
+            `Peg ${peg}, bottom to top: ${pegs[peg].join(", ") || "empty"}`
+          ).join(". ")}>
+          {pegNames.map((peg, column) => (
+            <div key={peg} className="absolute inset-y-0 w-1/3"
+              style={{ left: `${column * 100 / 3}%` }}>
+              <div className="absolute bottom-8 left-1/2 top-4 w-1.5 -translate-x-1/2 rounded-t bg-border" />
+              <div className="absolute bottom-7 left-[5%] h-2 w-[90%] rounded bg-border" />
+              <span className="absolute inset-x-0 bottom-0 text-center font-mono text-xs text-muted-foreground">
+                {peg}{peg === "A" ? " · source" : peg === "C" ? " · target" : ""}
+              </span>
             </div>
-          );
-        })}
-      </div>
-
-      {/* Logs info */}
-      <div className="p-4 bg-cyan-50/50 dark:bg-cyan-950/10 rounded-xl border border-cyan-200/50 dark:border-cyan-900/30 text-xs font-mono flex justify-between">
-        <div>
-          <span className="font-bold text-cyan-500 dark:text-cyan-400 mr-2 uppercase tracking-wide">Logs:</span>
-          {moveIdx >= 0 ? (
-            `Move Disk ${moves[moveIdx].disk} from Peg ${moves[moveIdx].from} to Peg ${moves[moveIdx].to}`
-          ) : (
-            'Ready to solve. Press Play or Step Forward.'
-          )}
+          ))}
+          {Array.from({ length: count }, (_, index) => index + 1).map(disk => {
+            const peg = pegNames.find(name => pegs[name].includes(disk)) ?? "A";
+            const column = pegNames.indexOf(peg);
+            const level = Math.max(0, pegs[peg].indexOf(disk));
+            const width = 10 + disk / count * 18;
+            return (
+              <div key={disk} aria-hidden="true"
+                className={`absolute flex h-6 items-center justify-center rounded-sm border font-mono text-xs font-semibold transition-all ease-in-out motion-reduce:transition-none ${
+                  current?.disk === disk
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-primary/35 bg-accent text-accent-foreground"
+                }`}
+                style={{
+                  width: `${width}%`,
+                  left: `${column * 100 / 3 + 100 / 6 - width / 2}%`,
+                  bottom: `${36 + level * 26}px`,
+                  transitionDuration: `${Math.min(350, speed * 0.75)}ms`,
+                }}>
+                {disk}
+              </div>
+            );
+          })}
         </div>
-        <div className="text-gray-400">
-          Move {moveIdx + 1} of {moves.length}
-        </div>
-      </div>
+      </Panel>
+      <StatusMessage tone={complete ? "success" : step ? "progress" : "info"}>
+        {action}{complete && ` Solved in the minimum ${moves.length} moves.`}
+      </StatusMessage>
+      <p className="text-xs text-muted-foreground">
+        Move one disk at a time. Never place a larger disk on a smaller one.
+        Minimum moves: 2<sup>{count}</sup> − 1 = {moves.length}.
+      </p>
     </div>
   );
 }

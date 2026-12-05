@@ -76,15 +76,15 @@ export const PhoneLogin = ({ onLogin, onBack }: PhoneLoginProps) => {
     <div className="space-y-4">
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-sm text-gray-500 hover:text-orange-500 transition-colors mb-4"
+        className="flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors mb-4"
       >
         <ArrowLeft size={16} /> Back to Sign In
       </button>
 
-      <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center">
+      <h3 className="text-xl font-bold text-foreground text-center">
         {step === "phone" ? "Continuw with Phone" : "Verify Phone"}
       </h3>
-      <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
+      <p className="text-sm text-muted-foreground text-center">
         {step === "phone"
           ? "We'll send you a verification code via SMS."
           : `We've sent a 6-digit code to ${phoneNumber}`}
@@ -112,13 +112,13 @@ export const PhoneLogin = ({ onLogin, onBack }: PhoneLoginProps) => {
               required
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none"
+              className="w-full pl-10 pr-4 py-2 border border-border rounded-md bg-gray-50 dark:bg-gray-700 text-foreground focus:ring-2 focus:ring-orange-500 outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? <Loader2 className="animate-spin" size={18} /> : "Send Code"}
           </button>
@@ -133,21 +133,21 @@ export const PhoneLogin = ({ onLogin, onBack }: PhoneLoginProps) => {
               required
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none text-center tracking-[1em] font-bold"
+              className="w-full pl-10 pr-4 py-2 border border-border rounded-md bg-gray-50 dark:bg-gray-700 text-foreground focus:ring-2 focus:ring-orange-500 outline-none text-center tracking-[1em] font-bold"
               maxLength={6}
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? <Loader2 className="animate-spin" size={18} /> : "Verify & Continue"}
           </button>
           <button
             type="button"
             onClick={() => setStep("phone")}
-            className="w-full text-xs text-center text-gray-500 hover:text-orange-500 underline"
+            className="w-full text-xs text-center text-gray-500 hover:text-primary underline"
           >
             Change Phone Number
           </button>

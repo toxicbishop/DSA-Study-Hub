@@ -1,6 +1,6 @@
 export const CookiesView = () => (
   <section className="pt-32 pb-20 px-4 max-w-4xl mx-auto text-gray-800 dark:text-gray-200 min-h-screen">
-    <h2 className="text-4xl font-bold mb-8 text-orange-500">Cookie Policy</h2>
+    <h2 className="text-4xl font-bold mb-8 text-primary">Cookie Policy</h2>
     <div className="space-y-6">
       <p>Last updated: {new Date().toLocaleDateString()}</p>
       <p>

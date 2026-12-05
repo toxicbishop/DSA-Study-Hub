@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SEO title="Privacy Policy" description="Our privacy practices and how we handle your data." />
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="pt-12 pb-20 px-4 min-h-screen">
         <PrivacyView />
       </section>
     </>

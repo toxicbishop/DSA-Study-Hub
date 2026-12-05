@@ -25,7 +25,7 @@ export default function ProgramPage({
   return (
     <>
       <SEO title={title} description={description} article />
-      <ProgramView 
+      <ProgramView key={String(id)}
         completedPrograms={completedPrograms} 
         toggleProgramComplete={toggleProgramComplete} 
         selectedLanguage={selectedLanguage} 

@@ -1,17 +1,10 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/router";
 import { CodeBlock } from "../components/CodeBlock";
 import { Quiz } from "../components/Quiz";
-import {
-  Trophy,
-  Zap,
-  Clock,
-  Server,
-  Terminal,
-  BookOpen,
-  Home,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock3, Database } from "lucide-react";
+import Link from "next/link";
+import { PROGRAM_ROWS } from "../data/program-meta";
 import ProgramSimulator from "../components/ProgramSimulator";
 import { useProgramSimulator } from "../hooks/useProgramSimulator";
 import {
@@ -19,7 +12,6 @@ import {
   CPP_CODE,
   PYTHON_CODE,
   JAVA_CODE,
-  programsData,
 } from "../data/programs";
 
 // Visualizer imports
@@ -28,6 +20,7 @@ import StringMatchVisualizer from "../components/StringMatchVisualizer";
 import StackVisualizer from "../components/StackVisualizer";
 import InfixPostfixVisualizer from "../components/InfixPostfixVisualizer";
 import PostfixEvaluator from "../components/PostfixEvaluator";
+import type { StepContext } from "../components/HanoiControls";
 import TowerOfHanoi from "../components/TowerOfHanoi";
 import CircularQueue from "../components/CircularQueue";
 import LinkedListVisualizer from "../components/LinkedListVisualizer";
@@ -44,30 +37,31 @@ export interface ProgramViewProps {
   darkMode: boolean;
 }
 
-export const ProgramView: React.FC<ProgramViewProps> = ({
-  completedPrograms,
-  toggleProgramComplete,
-  selectedLanguage,
-  setSelectedLanguage,
-  darkMode,
-}) => {
+const DESCRIPTIONS: Record<string, string> = {
+  program1: "Create and update a week of activities stored as an array of structures.",
+  program2: "Follow character comparisons, backtracking, and replacement one step at a time.",
+  program3: "Explore last-in, first-out operations and use a stack to test palindromes.",
+  program4: "Use operator precedence and a stack to convert expressions into postfix form.",
+  program5a: "Evaluate postfix expressions by tracing every operand and operator on the stack.",
+  program5b: "Watch recursion solve the classic disk-moving puzzle, move by move.",
+  program6: "See front and rear pointers wrap around a fixed-size circular buffer.",
+  program7: "Build a singly linked list and follow each node's next pointer.",
+  program8: "Build a doubly linked list with forward and backward node connections.",
+  program9: "Represent polynomial terms as circular nodes and evaluate the expression.",
+  program10: "Insert and search values, then animate all three binary-tree traversals.",
+  program11: "Edit a directed graph and compare breadth-first with depth-first traversal.",
+  program12: "Insert keys and resolve collisions with animated linear probing.",
+};
+
+const LANGUAGES = { c: "C", cpp: "C++", python: "Python", java: "Java" };
+const SOURCES: Record<string, Record<string,string>> = { c: C_CODE, cpp: CPP_CODE, python: PYTHON_CODE, java: JAVA_CODE };
+
+export function ProgramView({ completedPrograms: completed, toggleProgramComplete, selectedLanguage, setSelectedLanguage, darkMode }: ProgramViewProps) {
   const router = useRouter();
-  const { id } = router.query;
-  const activeView = typeof id === "string" ? id : Array.isArray(id) ? id[0] : "";
-  const [viewMode, setViewMode] = useState<"visualizer" | "console">("visualizer");
-
-  const {
-    programOutput,
-    userInput,
-    setUserInput,
-    handleInputSubmit,
-    resetProgramState,
-  } = useProgramSimulator(activeView);
-
-  const program = useMemo(
-    () => programsData.find((p) => p.id === activeView),
-    [activeView],
-  );
+  const id = typeof router.query.id === "string" ? router.query.id : "";
+  const [tab, setTab] = useState<"Visualizer" | "Source code" | "Console" | "Quiz">("Visualizer");
+  const [hanoiContext, setHanoiContext] = useState<StepContext | null>(null);
+  const simulator = useProgramSimulator(id);
 
   const renderInteractiveVisualizer = (progId: string) => {
     switch (progId) {
@@ -76,7 +70,27 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
       case "program3": return <StackVisualizer />;
       case "program4": return <InfixPostfixVisualizer />;
       case "program5a": return <PostfixEvaluator />;
-      case "program5b": return <TowerOfHanoi />;
+      case "program5b": return (
+        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+          <section className="min-w-0 rounded-md border bg-card p-4 shadow-sheet sm:p-6">
+            <div className="mb-5 flex items-center justify-between gap-3 border-b pb-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Interactive lab</p>
+                <p className="mt-1 text-sm text-muted-foreground">Change the input, then play or move one step at a time.</p>
+              </div>
+              <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-state-done sm:inline-flex">
+                <span className="size-1.5 rounded-full bg-state-done" /> Live
+              </span>
+            </div>
+            <TowerOfHanoi program="Tower of Hanoi" onContext={setHanoiContext} />
+          </section>
+          {hanoiContext && <aside className="rounded-md border bg-card p-4 shadow-sheet xl:sticky xl:top-20">
+            <h2 className="font-display font-semibold">Current state</h2>
+            <p className="mt-2 text-sm">{hanoiContext.step}</p>
+            <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">{hanoiContext.state}</p>
+          </aside>}
+        </div>
+      );
       case "program6": return <CircularQueue />;
       case "program7": return <LinkedListVisualizer key="program7" initialIsDLL={false} />;
       case "program8": return <LinkedListVisualizer key="program8" initialIsDLL={true} />;
@@ -88,282 +102,145 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
     }
   };
 
+  const programIndex = PROGRAM_ROWS.findIndex((item) => item.id === id);
+  const program = PROGRAM_ROWS[programIndex];
   if (!program) {
     return (
-      <div className="pt-32 pb-20 px-4 min-h-screen text-center">
-        <h2 className="text-2xl font-bold">Program Not Found</h2>
-        <button
-          onClick={() => router.push("/")}
-          className="btn-cyber font-code mt-4 px-6 py-3">
-          Go Home
-        </button>
+      <div className="min-h-screen grid-paper">
+
+        <div className="mx-auto max-w-2xl px-4 py-24 text-center">
+          <p className="font-mono text-xs uppercase tracking-widest text-state-error">
+            Unknown program
+          </p>
+          <h1 className="mt-3 font-display text-3xl font-semibold">
+            This lab sheet does not exist.
+          </h1>
+          <p className="mt-3 text-muted-foreground">
+            Choose one of the thirteen programs from the index.
+          </p>
+          <Link
+            href="/#programs"
+            className="mt-6 inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2.5 font-medium text-primary-foreground"
+          >
+            <ArrowLeft className="size-4" /> Back to programs
+          </Link>
+        </div>
       </div>
     );
   }
 
-  const nextMap: Record<string, string> = {
-    program1: "Program 2",
-    program2: "Program 3",
-    program3: "Program 4",
-    program4: "Program 5A",
-    program5a: "Program 5B",
-    program5b: "Program 6",
-    program6: "Program 7",
-    program7: "Program 8",
-    program8: "Program 9",
-    program9: "Program 10",
-    program10: "Program 11",
-    program11: "Program 12",
-  };
-
-  // Helper to trigger navigation to next program by name (needs ID mapping or name->ID logic if inconsistent)
-  // Assuming nextName is consistent with ID somewhat, or we should map ID -> ID.
-  // The current app logic maps ID -> Name?
-  // "program1" -> "Program 2".
-  // handleProgramClick uses LowerCase + Replace spaces.
-  const handleNextClick = (nextName: string) => {
-    const view = nextName.toLowerCase().replace(/\s/g, "");
-    router.push(`/program/${view}`);
-    window.scrollTo(0, 0);
-  };
+  const done = completed.includes(id);
+  const previous = PROGRAM_ROWS[programIndex - 1];
+  const next = PROGRAM_ROWS[programIndex + 1];
 
   return (
-    <section className="py-20 px-4 pt-32 min-h-screen">
-      <div className="max-w-[1500px] mx-auto px-4 md:px-8 flex flex-col lg:flex-row gap-8 items-stretch">
-        {/* Left Column: Program Details & Code */}
-        <div className="w-full lg:w-[60%] xl:w-[60%] lg:min-w-0 p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl">
-          <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-orange-500 font-bold mb-1">
-                <span className="px-2 py-0.5 bg-orange-500/10 rounded text-xs uppercase tracking-wider">
-                  {program.category || "General"}
-                </span>
-                <span>•</span>
-                <span
-                  className={`text-xs uppercase tracking-wider ${
-                    program.difficulty === "Easy"
-                      ? "text-green-500"
-                      : program.difficulty === "Medium"
-                        ? "text-yellow-500"
-                        : "text-red-500"
-                  }`}>
-                  {program.difficulty || "Medium"}
-                </span>
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white dark:font-display">
-                Program {activeView.replace("program", "").toUpperCase()}
-              </h2>
-            </div>
+    <div className="min-h-screen grid-paper">
 
-            <button
-              onClick={() => toggleProgramComplete(activeView)}
-              className={`flex items-center gap-2 px-4 py-2 font-bold transition-all neo-button dark:border-0 dark:rounded-lg dark:font-code ${
-                completedPrograms.includes(activeView)
-                  ? "bg-green-500 text-white dark:bg-cyan-500/20 dark:border dark:border-cyan-500/40 dark:text-cyan-300 dark:shadow-[0_0_15px_rgba(6,182,212,0.2)]"
-                  : "bg-gray-100 dark:bg-transparent dark:border dark:border-cyan-500/30 text-gray-600 dark:text-cyan-400 hover:text-green-500 dark:hover:bg-cyan-500/10 dark:active:translate-y-[2px]"
-              }`}>
-              {completedPrograms.includes(activeView) ? (
-                <>
-                  <Trophy size={18} /> Completed
-                </>
-              ) : (
-                <>
-                  <Zap size={18} /> Mark Complete
-                </>
-              )}
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        <Link
+          href="/#programs"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+        >
+          <ArrowLeft className="size-4" /> Program index
+        </Link>
+
+        <header className="mb-6 flex flex-col gap-5 border-b pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+              <span className="rounded-sm bg-primary px-2 py-1 text-primary-foreground">
+                {program.code}
+              </span>
+              <span>{program.category}</span>
+              <span aria-hidden="true">/</span>
+              <span>{program.difficulty}</span>
+            </div>
+            <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              {program.title}
+            </h1>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+              {DESCRIPTIONS[id]}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-4 font-mono text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock3 className="size-3.5" /> Time {program.time}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Database className="size-3.5" /> Space {program.space}
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => toggleProgramComplete(id)}
+            aria-pressed={done}
+            className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-sm border px-4 py-2.5 text-sm font-medium transition-all hover:-translate-y-0.5 ${
+              done
+                ? "border-state-done/40 bg-state-done/10 text-state-done"
+                : "bg-card hover:bg-muted"
+            }`}
+          >
+            {done ? <CheckCircle2 className="size-4" /> : <Check className="size-4" />}
+            {done ? "Completed" : "Mark as completed"}
+          </button>
+        </header>
+
+        <div className="mb-5 flex w-fit max-w-full flex-wrap gap-1 rounded-md border bg-card p-1" aria-label="Program workspace">
+          {(["Visualizer", "Source code", "Console", "Quiz"] as const).map(label => (
+            <button key={label} type="button" aria-pressed={tab === label} onClick={() => setTab(label)}
+              className={`rounded-sm px-3 py-2 text-sm font-medium ${tab === label ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}>
+              {label}
             </button>
-          </div>
-
-          {/* Complexity Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#070B14] border border-gray-100 dark:border-cyan-500/20">
-              <div className="flex items-center gap-2 text-gray-400 mb-1 text-xs font-bold uppercase tracking-tight dark:font-code dark:text-slate-500">
-                <Clock size={14} /> Time
-              </div>
-              <div className="font-mono text-orange-500 dark:text-cyan-400">
-                {program.time || "O(N)"}
-              </div>
-            </div>
-            <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#070B14] border border-gray-100 dark:border-cyan-500/20">
-              <div className="flex items-center gap-2 text-gray-400 mb-1 text-xs font-bold uppercase tracking-tight dark:font-code dark:text-slate-500">
-                <Server size={14} /> Space
-              </div>
-              <div className="font-mono text-pink-500 dark:text-purple-400">
-                {program.space || "O(N)"}
-              </div>
-            </div>
-            <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#070B14] border border-gray-100 dark:border-cyan-500/20">
-              <div className="flex items-center gap-2 text-gray-400 mb-1 text-xs font-bold uppercase tracking-tight dark:font-code dark:text-slate-500">
-                <Zap size={14} /> Difficulty
-              </div>
-              <div className="font-semibold text-gray-700 dark:text-slate-300">
-                {program.difficulty || "Medium"}
-              </div>
-            </div>
-            <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#070B14] border border-gray-100 dark:border-cyan-500/20">
-              <div className="flex items-center gap-2 text-gray-400 mb-1 text-xs font-bold uppercase tracking-tight dark:font-code dark:text-slate-500">
-                <Terminal size={14} /> Lang
-              </div>
-              <div className="font-semibold text-gray-700 dark:text-slate-300">
-                C Language
-              </div>
-            </div>
-          </div>
-
-          {/* Language Selector */}
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex bg-gray-100 dark:bg-[#070B14] p-1 rounded-xl border dark:border-cyan-500/20">
-              {["c", "cpp", "python", "java"].map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => setSelectedLanguage(lang)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all dark:font-code ${
-                    selectedLanguage === lang
-                      ? "bg-orange-500 text-white shadow-sm dark:bg-cyan-500/20 dark:border dark:border-cyan-500/50 dark:text-cyan-300 dark:shadow-[0_0_10px_rgba(6,182,212,0.2)]"
-                      : "text-gray-500 hover:text-orange-500 dark:text-slate-500 dark:hover:text-cyan-400"
-                  }`}>
-                  {lang}
-                </button>
-              ))}
-            </div>
-            <a
-              href="https://www.onlinegdb.com/online_c_compiler"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 bg-gray-900 border border-white/10 text-white rounded-xl text-xs font-bold hover:bg-black transition-all shadow-sm dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white">
-              <Terminal size={14} /> Run Online
-            </a>
-          </div>
-
-          <CodeBlock
-            code={
-              selectedLanguage === "c"
-                ? C_CODE[activeView as keyof typeof C_CODE] ||
-                  "// Code not found"
-                : selectedLanguage === "cpp"
-                  ? CPP_CODE[activeView as keyof typeof CPP_CODE] ||
-                    "// Code coming soon"
-                  : selectedLanguage === "python"
-                    ? PYTHON_CODE[activeView as keyof typeof PYTHON_CODE] ||
-                      "// Code coming soon"
-                    : JAVA_CODE[activeView as keyof typeof JAVA_CODE] ||
-                      "// Code coming soon"
-            }
-            darkMode={darkMode}
-            language={
-              selectedLanguage === "cpp"
-                ? "cpp"
-                : selectedLanguage === "python"
-                  ? "python"
-                  : selectedLanguage === "java"
-                    ? "java"
-                    : "c"
-            }
-          />
-
-          {/* Concept breakdown */}
-          <div className="mt-8">
-            <h3 className="text-xl font-bold mb-4 flex items-center gap-2 dark:font-display">
-              <BookOpen size={20} className="text-orange-500 dark:text-cyan-400" /> Concept
-              Breakdown
-            </h3>
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-orange-500/5 dark:bg-cyan-500/5 border border-orange-500/10 dark:border-cyan-500/20">
-                <h4 className="font-bold text-orange-500 dark:text-cyan-400 mb-2 underline decoration-orange-500/30 dark:decoration-cyan-500/30 underline-offset-4 dark:font-code">
-                  How it works?
-                </h4>
-                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                  This program implements the core logic of{" "}
-                  {program.category.toLowerCase() || "this topic"}. It focuses
-                  on{" "}
-                  {program.difficulty === "Easy"
-                    ? "fundamental operations"
-                    : "optimized operations and handling edge cases"}
-                  . For a detailed step-by-step walkthrough, refer to the
-                  comments in the code above.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Quiz Component */}
-          <Quiz programId={activeView} darkMode={darkMode} />
-
-          {/* Navigation Buttons */}
-          <div className="mt-8 flex justify-between items-center bg-gray-50 dark:bg-[#070B14] p-4 rounded-xl dark:border dark:border-cyan-500/20">
-            <button
-              onClick={() => router.push("/")}
-              className="flex items-center gap-2 px-4 py-2 text-gray-500 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 font-code transition-colors">
-              <Home size={20} /> <span className="hidden sm:inline">Home</span>
-            </button>
-
-            {activeView === "program12" ? (
-              <button
-                onClick={() => router.push("/")}
-                className="btn-cyber font-code flex items-center gap-2 px-6 py-3">
-                Perfect! Back Home
-              </button>
-            ) : (
-              (() => {
-                const nextName = nextMap[activeView];
-                return nextName ? (
-                  <button
-                    onClick={() => handleNextClick(nextName)}
-                    className="btn-cyber font-code flex items-center gap-2 px-6 py-3">
-                    Next <ArrowRight size={20} />
-                  </button>
-                ) : null;
-              })()
-            )}
-          </div>
+          ))}
         </div>
-      </div>
-
-        {/* Right Column: Interactive Visualizer & Simulator */}
-        <div className="w-full lg:w-[40%] xl:w-[40%] lg:min-w-0 px-2 lg:px-0 flex flex-col pb-20">
-          {viewMode === "visualizer" && program.hasInteractive ? (
-            <div>
-              {renderInteractiveVisualizer(activeView)}
+        {tab === "Visualizer" && <section aria-label={program.title}>{renderInteractiveVisualizer(id)}</section>}
+        {tab === "Console" && <ProgramSimulator activeView={id} darkMode={darkMode} {...simulator} />}
+        {tab === "Quiz" && <Quiz programId={id} darkMode={darkMode} />}
+        {tab === "Source code" && (
+          <section className="min-w-0 rounded-md border bg-card p-4 shadow-sheet">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex gap-1">
+                {Object.entries(LANGUAGES).map(([key, name]) => (
+                  <button key={key} onClick={() => setSelectedLanguage(key)} aria-pressed={key === selectedLanguage}
+                    className={`rounded-sm px-3 py-2 font-mono text-xs ${key === selectedLanguage ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{name}</button>
+                ))}
+              </div>
+              <a className="text-sm text-primary hover:underline" href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noreferrer">Run online ↗</a>
             </div>
+            <CodeBlock code={SOURCES[selectedLanguage]?.[id] ?? "// Source unavailable"} language={selectedLanguage} darkMode={darkMode} />
+          </section>
+        )}
+        <nav
+          className="mt-8 grid gap-3 border-t pt-6 sm:grid-cols-2"
+          aria-label="Adjacent programs"
+        >
+          {previous ? (
+            <Link
+              href={`/program/${previous.id}`}
+              className="group rounded-md border bg-card p-4 transition-colors hover:bg-muted"
+            >
+              <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                <ArrowLeft className="size-3.5" /> Previous · {previous.code}
+              </span>
+              <span className="mt-2 block font-medium group-hover:text-primary">
+                {previous.title}
+              </span>
+            </Link>
           ) : (
-            <ProgramSimulator
-              activeView={activeView}
-              darkMode={darkMode}
-              programOutput={programOutput}
-              userInput={userInput}
-              setUserInput={setUserInput}
-              resetProgramState={resetProgramState}
-              handleInputSubmit={handleInputSubmit}
-            />
+            <span className="hidden sm:block" />
           )}
-
-          {program.hasInteractive && (
-            <div className="flex justify-start gap-2 mt-6 bg-gray-100 dark:bg-[#070B14] p-1.5 rounded-xl w-fit mr-auto border border-gray-200 dark:border-cyan-500/20">
-              <button
-                onClick={() => setViewMode("visualizer")}
-                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all dark:font-code ${
-                  viewMode === "visualizer"
-                    ? "bg-cyan-500 text-white shadow-sm dark:bg-cyan-500/20 dark:text-cyan-300 dark:border dark:border-cyan-500/50 dark:shadow-[0_0_10px_rgba(6,182,212,0.2)]"
-                    : "text-slate-500 hover:text-cyan-500 dark:text-slate-500 dark:hover:text-cyan-400"
-                }`}
-              >
-                Interactive Animation
-              </button>
-              <button
-                onClick={() => setViewMode("console")}
-                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all dark:font-code ${
-                  viewMode === "console"
-                    ? "bg-cyan-500 text-white shadow-sm dark:bg-cyan-500/20 dark:text-cyan-300 dark:border dark:border-cyan-500/50 dark:shadow-[0_0_10px_rgba(6,182,212,0.2)]"
-                    : "text-slate-500 hover:text-cyan-500 dark:text-slate-500 dark:hover:text-cyan-400"
-                }`}
-              >
-                Console Simulator
-              </button>
-            </div>
+          {next && (
+            <Link
+              href={`/program/${next.id}`}
+              className="group rounded-md border bg-card p-4 text-right transition-colors hover:bg-muted"
+            >
+              <span className="flex items-center justify-end gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                Next · {next.code} <ArrowRight className="size-3.5" />
+              </span>
+              <span className="mt-2 block font-medium group-hover:text-primary">{next.title}</span>
+            </Link>
           )}
-        </div>
+        </nav>
       </div>
-    </section>
+    </div>
   );
-};
+}

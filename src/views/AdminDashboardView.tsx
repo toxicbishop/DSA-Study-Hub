@@ -198,7 +198,7 @@ export function AdminDashboardView() {
     }`;
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white pt-24 pb-20 px-4">
+    <div className="min-h-screen bg-gray-950 text-foreground pt-24 pb-20 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
@@ -207,7 +207,7 @@ export function AdminDashboardView() {
               <ShieldCheck className="w-7 h-7 text-orange-400" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
+              <h1 className="text-2xl font-bold text-foreground">Admin Dashboard</h1>
               <p className="text-sm text-gray-500 mt-0.5">
                 DSA Study Hub — Secure Control Panel
               </p>
@@ -299,7 +299,7 @@ export function AdminDashboardView() {
                     }`}>
                     <Icon size={18} />
                   </div>
-                  <div className="text-2xl font-bold text-white">{value}</div>
+                  <div className="text-2xl font-bold text-foreground">{value}</div>
                   <div className="text-xs text-gray-500 mt-0.5">{label}</div>
                   <div className="text-xs text-gray-600 mt-1">{sub}</div>
                 </div>
@@ -358,7 +358,7 @@ export function AdminDashboardView() {
                         }}
                       />
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm text-white font-medium truncate">
+                        <div className="text-sm text-foreground font-medium truncate">
                           {u.name}
                         </div>
                         <div className="text-xs text-gray-500 truncate">
@@ -416,7 +416,7 @@ export function AdminDashboardView() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-white font-semibold text-sm">
+                          <h3 className="text-foreground font-semibold text-sm">
                             {issue.title}
                           </h3>
                           {issue.severity && (
@@ -508,7 +508,7 @@ export function AdminDashboardView() {
                                 }}
                               />
                               <div>
-                                <div className="text-white font-medium">
+                                <div className="text-foreground font-medium">
                                   {user.name}
                                 </div>
                                 <div className="text-xs text-gray-500">

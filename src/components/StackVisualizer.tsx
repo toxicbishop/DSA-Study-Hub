@@ -158,16 +158,16 @@ export default function StackVisualizer() {
   };
 
   return (
-    <div className="p-6 neo-brutalism bg-white dark:bg-[#0D1424]/80 dark:border dark:border-cyan-500/20 dark:shadow-[0_0_15px_rgba(6,182,212,0.15)] dark:backdrop-blur-xl rounded-xl">
+    <div className="p-6 neo-brutalism bg-card dark:border dark:border-border shadow-sheet dark:backdrop-blur-xl rounded-md">
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border dark:border-cyan-500/30 rounded-xl text-white">
+        <div className="p-3 bg-cyan-500 dark:bg-cyan-500/20 dark:text-primary dark:border dark:border-border rounded-md text-white">
           <Layers size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white dark:font-display dark:font-display">
+          <h3 className="text-xl font-bold tracking-tight text-foreground font-display">
             Program 3: Stack Operations & Palindrome Checker
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-muted-foreground">
             Interactive visualization of LIFO (Last-In-First-Out) stack operations.
           </p>
         </div>
@@ -176,8 +176,8 @@ export default function StackVisualizer() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Operations & Control */}
         <div className="space-y-6">
-          <div className="p-4 bg-gray-50 dark:bg-gray-800/40 rounded-xl border border-gray-200 dark:border-cyan-500/20">
-            <h4 className="font-extrabold text-sm uppercase tracking-wide mb-3 text-cyan-500 dark:text-cyan-400">
+          <div className="p-4 bg-card rounded-md border border-border">
+            <h4 className="font-extrabold text-sm uppercase tracking-wide mb-3 text-primary dark:text-primary">
               Stack Push & Pop
             </h4>
             <div className="flex flex-wrap gap-2 mb-3">
@@ -187,17 +187,17 @@ export default function StackVisualizer() {
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Enter value (e.g. A, 1)"
                 maxLength={4}
-                className="flex-grow min-w-[120px] px-3 py-2 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 font-mono text-sm"
+                className="flex-grow min-w-[120px] px-3 py-2 bg-card border border-border dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 font-mono text-sm"
               />
               <button
                 onClick={() => push(inputValue)}
-                className="flex-grow sm:flex-grow-0 flex items-center justify-center gap-1 px-4 py-2 bg-cyan-500 text-white rounded-lg font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md"
+                className="flex-grow sm:flex-grow-0 flex items-center justify-center gap-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md"
               >
                 <ArrowUp size={14} /> Push
               </button>
               <button
                 onClick={pop}
-                className="flex-grow sm:flex-grow-0 flex items-center justify-center gap-1 px-4 py-2 bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-lg font-bold text-xs hover:bg-gray-300 dark:hover:bg-gray-700 active:scale-95 transition-all"
+                className="flex-grow sm:flex-grow-0 flex items-center justify-center gap-1 px-4 py-2 bg-gray-200 dark:bg-gray-800 text-muted-foreground rounded-lg font-bold text-xs hover:bg-gray-300 dark:hover:bg-gray-700 active:scale-95 transition-all"
               >
                 <ArrowDown size={14} /> Pop
               </button>
@@ -208,15 +208,15 @@ export default function StackVisualizer() {
                 ? 'bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900/50 text-green-700 dark:text-green-300'
                 : statusType === 'error'
                   ? 'bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-300'
-                  : 'bg-gray-50 dark:bg-gray-950 border-gray-200 dark:border-cyan-500/20 text-gray-600 dark:text-gray-400'
+                  : 'bg-card border-border text-muted-foreground'
             }`}>
               {statusType === 'success' ? <CheckCircle size={14} /> : statusType === 'error' ? <AlertCircle size={14} /> : <Info size={14} />}
               {statusMessage}
             </div>
           </div>
 
-          <div className="p-4 bg-gray-50 dark:bg-gray-800/40 rounded-xl border border-gray-200 dark:border-cyan-500/20">
-            <h4 className="font-extrabold text-sm uppercase tracking-wide mb-3 text-cyan-500 dark:text-cyan-400">
+          <div className="p-4 bg-card rounded-md border border-border">
+            <h4 className="font-extrabold text-sm uppercase tracking-wide mb-3 text-primary dark:text-primary">
               Check for Palindrome
             </h4>
             <div className="flex flex-wrap gap-2 mb-3">
@@ -225,12 +225,12 @@ export default function StackVisualizer() {
                 value={palindromeInput}
                 onChange={(e) => setPalindromeInput(e.target.value.toUpperCase())}
                 placeholder="Enter string"
-                className="flex-grow min-w-[120px] px-3 py-2 bg-white dark:bg-[#070B14] border border-gray-300 dark:border-cyan-500/30 dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 font-mono text-sm"
+                className="flex-grow min-w-[120px] px-3 py-2 bg-card border border-border dark:text-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500 font-mono text-sm"
               />
               <button
                 onClick={startPalindromeCheck}
                 disabled={isAnimatingPalindrome}
-                className="flex-grow sm:flex-grow-0 px-4 py-2 bg-cyan-500 text-white rounded-lg font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md disabled:opacity-50"
+                className="flex-grow sm:flex-grow-0 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-bold text-xs hover:scale-105 active:scale-95 transition-all shadow-md disabled:opacity-50"
               >
                 Validate
               </button>
@@ -238,16 +238,16 @@ export default function StackVisualizer() {
 
             {/* Palindrome logs */}
             {palindromeSteps.length > 0 && (
-              <div className="mt-3 p-3 bg-white dark:bg-gray-950 border border-gray-200 dark:border-cyan-500/20 rounded-lg text-xs leading-relaxed">
-                <div className="font-bold text-cyan-500 dark:text-cyan-400 mb-1 uppercase tracking-wide">
+              <div className="mt-3 p-3 bg-card border border-border rounded-lg text-xs leading-relaxed">
+                <div className="font-bold text-primary dark:text-primary mb-1 uppercase tracking-wide">
                   Step {currentStep} of {palindromeSteps.length - 1}
                 </div>
-                <p className="text-gray-700 dark:text-gray-300 font-medium">
+                <p className="text-muted-foreground font-medium">
                   {activeStepInfo.compareMsg}
                 </p>
                 {activeStepInfo.scannedChar && (
-                  <div className="flex gap-4 mt-2 border-t border-gray-100 dark:border-gray-900 pt-2 font-mono">
-                    <div>Scanned: <span className="font-bold text-cyan-500 dark:text-cyan-400">{activeStepInfo.scannedChar}</span></div>
+                  <div className="flex gap-4 mt-2 border-t border-border pt-2 font-mono">
+                    <div>Scanned: <span className="font-bold text-primary dark:text-primary">{activeStepInfo.scannedChar}</span></div>
                     {activeStepInfo.poppedChar && (
                       <div>Popped: <span className="font-bold text-pink-500">{activeStepInfo.poppedChar}</span></div>
                     )}
@@ -264,7 +264,7 @@ export default function StackVisualizer() {
         </div>
 
         {/* Stack Cylinder / Visual Display */}
-        <div className="flex flex-col items-center justify-end min-h-[350px] bg-gray-50/50 dark:bg-gray-950/20 rounded-2xl border border-gray-200 dark:border-cyan-500/20 p-6">
+        <div className="flex flex-col items-center justify-end min-h-[350px] bg-gray-50/50 dark:bg-gray-950/20 rounded-md border border-border p-6">
           <div className="text-center mb-6">
             <span className="text-xs font-bold text-gray-400 uppercase tracking-widest block">
               Stack Container
@@ -275,7 +275,7 @@ export default function StackVisualizer() {
           </div>
 
           {/* Cylinder shape */}
-          <div className="relative w-32 border-x-4 border-b-4 border-black dark:border-white rounded-b-xl flex flex-col justify-end gap-1.5 p-2 h-64 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm">
+          <div className="relative w-32 border-x-4 border-b-4 border-border rounded-b-xl flex flex-col justify-end gap-1.5 p-2 h-64 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm">
             {/* Display list based on mode */}
             {(() => {
               const items = isAnimatingPalindrome ? activeStepInfo.stackState || [] : stack;
@@ -287,7 +287,7 @@ export default function StackVisualizer() {
                   {Array.from({ length: emptySlots }).map((_, i) => (
                     <div
                       key={`empty-${i}`}
-                      className="w-full h-10 border border-dashed border-gray-300 dark:border-cyan-500/20 rounded-lg flex items-center justify-center text-[10px] text-gray-400 font-mono"
+                      className="w-full h-10 border border-dashed border-border rounded-lg flex items-center justify-center text-[10px] text-gray-400 font-mono"
                     >
                       Empty
                     </div>
@@ -299,8 +299,8 @@ export default function StackVisualizer() {
                     return (
                       <div
                         key={`${item}-${originalIdx}`}
-                        className={`w-full h-10 flex items-center justify-center border-2 border-black dark:border-white rounded-lg font-bold text-sm text-gray-900 dark:text-white dark:font-display dark:font-display shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] animate-pop ${
-                          isTop ? 'bg-cyan-500 text-white' : 'bg-gray-100 dark:bg-gray-800'
+                        className={`w-full h-10 flex items-center justify-center border-2 border-border rounded-lg font-bold text-sm text-foreground font-display shadow-sheet shadow-sheet animate-pop ${
+                          isTop ? 'bg-primary text-primary-foreground' : 'bg-card'
                         }`}
                       >
                         {item}

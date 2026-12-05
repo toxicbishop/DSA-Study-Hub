@@ -754,22 +754,22 @@ const SortingVisualizer: React.FC = () => {
       ref={containerRef}>
       {/* Header */}
       <div className="text-center space-y-2">
-        <h1 className="text-4xl md:text-5xl font-display font-bold text-white tracking-widest uppercase mb-2 drop-shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+        <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-widest uppercase mb-2 shadow-sheet">
           Sorting Visualizer
         </h1>
-        <p className="text-slate-400 font-code tracking-wider text-sm">
+        <p className="text-muted-foreground font-code tracking-wider text-sm">
           Visualize how different algorithms process data in real-time.
         </p>
       </div>
       {/* Controls */}
-      <div className="sticky top-4 z-10 flex flex-wrap gap-4 items-center justify-center glass-panel p-6 rounded-2xl border-cyan-500/20 w-full transition-all">
+      <div className="sticky top-4 z-10 flex flex-wrap gap-4 items-center justify-center glass-panel p-6 rounded-md border-border w-full transition-all">
         <div className="flex items-center gap-2">
-          <BarChart3 className="text-cyan-400" />
+          <BarChart3 className="text-primary" />
           <select
             value={algorithm}
             onChange={(e) => setAlgorithm(e.target.value)}
             disabled={isSorting}
-            className="p-2 rounded-lg border border-slate-700 bg-slate-900/50 text-cyan-100 focus:outline-none focus:border-cyan-500/50 font-code text-sm">
+            className="p-2 rounded-lg border border-border bg-muted text-primary focus:outline-none focus:border-border font-code text-sm">
             <option value="bubble">Bubble Sort (O(n²))</option>
             <option value="selection">Selection Sort (O(n²))</option>
             <option value="insertion">Insertion Sort (O(n²))</option>
@@ -786,7 +786,7 @@ const SortingVisualizer: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <Settings2 className="text-slate-500" size={18} />
+          <Settings2 className="text-muted-foreground" size={18} />
           <input
             type="range"
             min="10"
@@ -794,14 +794,14 @@ const SortingVisualizer: React.FC = () => {
             value={speed}
             onChange={(e) => setSpeed(Number(e.target.value))}
             disabled={isSorting}
-            className="w-24 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+            className="w-24 h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-cyan-400"
           />
-          <span className="text-xs font-code uppercase tracking-wider text-slate-500">Speed</span>
+          <span className="text-xs font-code uppercase tracking-wider text-muted-foreground">Speed</span>
         </div>
 
         <button
           onClick={() => setIsMuted(!isMuted)}
-          className="p-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800 transition-colors">
+          className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-slate-800 transition-colors">
           {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
         </button>
 
@@ -830,21 +830,21 @@ const SortingVisualizer: React.FC = () => {
           </button>
         </div>
 
-        <div className="ml-auto px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-xl text-xs font-code uppercase tracking-widest text-slate-400 shadow-[inset_0_0_15px_rgba(6,182,212,0.1)]">
+        <div className="ml-auto px-4 py-2 bg-cyan-500/10 border border-border rounded-md text-xs font-code uppercase tracking-widest text-muted-foreground shadow-[inset_0_0_15px_rgba(6,182,212,0.1)]">
           Comparisons:{" "}
-          <span className="font-black text-cyan-400 text-lg ml-2 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]">
+          <span className="font-black text-primary text-lg ml-2 shadow-sheet">
             {comparisons}
           </span>
         </div>
       </div>
 
       {/* Bars Container */}
-      <div className="flex items-end justify-center w-full h-[60vh] gap-[2px] glass-panel p-8 rounded-2xl relative overflow-hidden">
+      <div className="flex items-end justify-center w-full h-[60vh] gap-[2px] glass-panel p-8 rounded-md relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-slate-800 [mask-image:linear-gradient(0deg,white,transparent)] pointer-events-none opacity-10"></div>
         {array.map((value, idx) => (
           <div
             key={idx}
-            className="array-bar bg-cyan-500 border border-cyan-600/50 shadow-[0_0_8px_rgba(6,182,212,0.3)] transition-all duration-75 hover:opacity-80 rounded-t-sm"
+            className="array-bar bg-cyan-500 border border-cyan-600/50 shadow-sheet transition-all duration-75 hover:opacity-80 rounded-t-sm"
             style={{
               height: `${(value / 500) * 100}%`,
               width: `${Math.min(24, 800 / array.length)}px`,

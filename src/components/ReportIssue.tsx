@@ -92,14 +92,14 @@ const ReportIssue: React.FC = () => {
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 text-center animate-fade-in glassmorphism rounded-xl max-w-lg mx-auto">
-        <div className="w-20 h-20 rounded-xl bg-cyan-500/20 border border-cyan-500 flex items-center justify-center mb-6 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.5)]">
+      <div className="flex flex-col items-center justify-center p-12 text-center animate-fade-in glassmorphism rounded-md max-w-lg mx-auto">
+        <div className="w-20 h-20 rounded-md bg-cyan-500/20 border border-cyan-500 flex items-center justify-center mb-6 text-primary shadow-sheet">
           <CheckCircle2 size={40} />
         </div>
-        <h3 className="text-2xl font-bold text-white mb-2">
+        <h3 className="text-2xl font-bold text-foreground mb-2">
           Thank you!
         </h3>
-        <p className="text-slate-400 font-code text-sm">
+        <p className="text-muted-foreground font-code text-sm">
           Your feedback has been submitted successfully. We'll look into it.
         </p>
       </div>
@@ -107,17 +107,17 @@ const ReportIssue: React.FC = () => {
   }
 
   return (
-    <div className="max-w-2xl mx-auto glass-panel border border-slate-700 p-8 rounded-2xl">
+    <div className="max-w-2xl mx-auto glass-panel border border-border p-8 rounded-md">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+        <h2 className="text-3xl font-bold text-foreground mb-2 flex items-center gap-3">
           {type === "bug" ? (
             <Bug className="text-red-500" />
           ) : (
-            <Lightbulb className="text-cyan-400" />
+            <Lightbulb className="text-primary" />
           )}
           {type === "bug" ? "Report an Issue" : "Submit a Suggestion"}
         </h2>
-        <p className="text-slate-400 font-code text-sm">
+        <p className="text-muted-foreground font-code text-sm">
           Help us improve the DSA Study Hub. Whether it's a bug or a brilliant
           idea, we want to hear it.
         </p>
@@ -129,10 +129,10 @@ const ReportIssue: React.FC = () => {
           <button
             type="button"
             onClick={() => setType("bug")}
-            className={`p-4 rounded-xl flex flex-col items-center justify-center gap-2 ${
+            className={`p-4 rounded-md flex flex-col items-center justify-center gap-2 ${
               type === "bug"
-                ? "bg-rose-500/20 text-rose-400 border-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.5)]"
-                : "bg-slate-800/50 text-slate-400 border border-slate-700"
+                ? "bg-rose-500/20 text-rose-400 border-rose-500 shadow-sheet"
+                : "bg-muted text-muted-foreground border border-border"
             }`}>
             <Bug size={24} />
             <span className="font-semibold">Report Bug</span>
@@ -140,10 +140,10 @@ const ReportIssue: React.FC = () => {
           <button
             type="button"
             onClick={() => setType("suggestion")}
-            className={`p-4 rounded-xl flex flex-col items-center justify-center gap-2 ${
+            className={`p-4 rounded-md flex flex-col items-center justify-center gap-2 ${
               type === "suggestion"
-                ? "bg-cyan-500/20 text-cyan-400 border-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.5)]"
-                : "bg-slate-800/50 text-slate-400 border border-slate-700"
+                ? "bg-cyan-500/20 text-primary border-cyan-500 shadow-sheet"
+                : "bg-muted text-muted-foreground border border-border"
             }`}>
             <Lightbulb size={24} />
             <span className="font-semibold">Suggestion</span>
@@ -155,7 +155,7 @@ const ReportIssue: React.FC = () => {
           <div className="space-y-2">
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-slate-400 font-code">
+              className="block text-sm font-medium text-muted-foreground font-code">
               Name
             </label>
             <div className="relative">
@@ -175,7 +175,7 @@ const ReportIssue: React.FC = () => {
                 maxLength={50}
                 required
                 placeholder="Your Name"
-                className="w-full pl-10 pr-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-white font-code"
+                className="w-full pl-10 pr-4 py-3 rounded-lg bg-muted border border-border focus:border-border focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-foreground font-code"
               />
             </div>
           </div>
@@ -183,7 +183,7 @@ const ReportIssue: React.FC = () => {
           <div className="space-y-2">
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-slate-400 font-code">
+              className="block text-sm font-medium text-muted-foreground font-code">
               Email
             </label>
             <div className="relative">
@@ -209,7 +209,7 @@ const ReportIssue: React.FC = () => {
                 }}
                 required
                 placeholder="john@example.com"
-                className="w-full pl-10 pr-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-white font-code"
+                className="w-full pl-10 pr-4 py-3 rounded-lg bg-muted border border-border focus:border-border focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-foreground font-code"
               />
             </div>
           </div>
@@ -218,7 +218,7 @@ const ReportIssue: React.FC = () => {
         {/* Severity - Only show for Bugs */}
         {type === "bug" && (
           <div className="space-y-2 animate-fade-in">
-            <label className="block text-sm font-medium text-slate-400 font-code">
+            <label className="block text-sm font-medium text-muted-foreground font-code">
               Severity Level
             </label>
             <div className="flex gap-4">
@@ -242,11 +242,11 @@ const ReportIssue: React.FC = () => {
                                 ${
                                   severity === level
                                     ? level === "critical"
-                                      ? "bg-rose-500/20 text-rose-400 border-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.5)]"
+                                      ? "bg-rose-500/20 text-rose-400 border-rose-500 shadow-sheet"
                                       : level === "moderate"
-                                        ? "bg-cyan-500/20 text-cyan-400 border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]"
-                                        : "bg-teal-500/20 text-teal-400 border-teal-500 shadow-[0_0_10px_rgba(45,212,191,0.5)]"
-                                    : "bg-slate-900/50 border-slate-700 text-slate-500 hover:bg-slate-800 hover:text-slate-300"
+                                        ? "bg-cyan-500/20 text-primary border-cyan-500 shadow-sheet"
+                                        : "bg-teal-500/20 text-teal-400 border-teal-500 shadow-sheet"
+                                    : "bg-muted border-border text-muted-foreground hover:bg-slate-800 hover:text-slate-300"
                                 }
                             `}>
                     {level}
@@ -261,7 +261,7 @@ const ReportIssue: React.FC = () => {
         <div className="space-y-2">
           <label
             htmlFor="title"
-            className="block text-sm font-medium text-slate-400 font-code">
+            className="block text-sm font-medium text-muted-foreground font-code">
             Title
           </label>
           <input
@@ -283,7 +283,7 @@ const ReportIssue: React.FC = () => {
             }}
             required
             placeholder="Brief summary of the issue"
-            className="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-white font-code"
+            className="w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-border focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-foreground font-code"
           />
         </div>
 
@@ -291,7 +291,7 @@ const ReportIssue: React.FC = () => {
         <div className="space-y-2">
           <label
             htmlFor="description"
-            className="block text-sm font-medium text-slate-400 font-code">
+            className="block text-sm font-medium text-muted-foreground font-code">
             Description
           </label>
           <textarea
@@ -313,7 +313,7 @@ const ReportIssue: React.FC = () => {
             required
             rows={5}
             placeholder="Please describe what happened..."
-            className="w-full px-4 py-3 rounded-lg bg-slate-900/50 border border-slate-700 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-white font-code resize-none"
+            className="w-full px-4 py-3 rounded-lg bg-muted border border-border focus:border-border focus:ring-1 focus:ring-cyan-500 outline-none transition-all text-foreground font-code resize-none"
           />
         </div>
 

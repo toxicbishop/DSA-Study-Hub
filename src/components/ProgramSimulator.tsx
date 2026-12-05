@@ -35,12 +35,12 @@ const ProgramSimulator = ({
         darkMode ? "bg-gray-900" : "bg-white"
       }`}>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-orange-500 capitalize">
+        <h2 className="text-2xl font-bold text-primary capitalize">
           {activeView.replace("program", "Program ")}
         </h2>
         <button
           onClick={resetProgramState}
-          className="neo-button text-sm bg-orange-500 text-white">
+          className="neo-button text-sm bg-primary text-primary-foreground">
           Reset
         </button>
       </div>
@@ -74,13 +74,13 @@ const ProgramSimulator = ({
           placeholder="Enter input here..."
           className={`flex-1 p-3 rounded-md border ${
             darkMode
-              ? "bg-gray-800 border-gray-700 text-white placeholder-gray-500"
+              ? "bg-gray-800 border-gray-700 text-foreground placeholder-gray-500"
               : "bg-white border-gray-300 text-gray-900"
           } focus:ring-2 focus:ring-orange-500 outline-none transition-all`}
         />
         <button
           onClick={handleInputSubmit}
-          className="neo-button bg-orange-500 text-white">
+          className="neo-button bg-primary text-primary-foreground">
           Submit
         </button>
       </div>
