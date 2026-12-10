@@ -69,8 +69,8 @@ importers:
         specifier: ^7.10.0
         version: 7.10.0
       mongoose:
-        specifier: ^9.13.1
-        version: 9.13.1
+        specifier: ^9.13.2
+        version: 9.13.2
       multer:
         specifier: ^2.5.0
         version: 2.5.0
@@ -1669,8 +1669,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.1:
-    resolution: {integrity: sha512-P2rNBaSgGIYDrAQtN/4xmsSMFy00UKhWED5pTuhpSzknopozrtdgRu9KFrZZmxpFX7Z4f2Jl5nFoo8iHVBzE/A==}
+  mongoose@9.13.2:
+    resolution: {integrity: sha512-feQdih/gpEsJmbsI/DkC8hHj6Fmh+HAh4ll7nezQx4eiKctKl8Yr6aQnDyQpsWDxCwbA3r/V5mr5vHEWfuwtqA==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -3944,7 +3944,7 @@ snapshots:
       bson: 7.3.4
       mongodb-connection-string-url: 7.0.3
 
-  mongoose@9.13.1:
+  mongoose@9.13.2:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
