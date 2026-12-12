@@ -153,3 +153,21 @@
 @media (min-width: 1920px) { .grid-paper { background-image: none; } }
 @media (prefers-reduced-motion: no-preference) { .animate-rise { animation: fade-in-up .5s ease-out both; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-pulse, .animate-rise { animation: none; } }
+
+.workspace-progress { appearance: none; overflow: hidden; border-radius: var(--radius); background: var(--muted); }
+.workspace-progress::-webkit-progress-bar { background: var(--muted); }
+.workspace-progress::-webkit-progress-value { background: var(--primary); transition: width 0.4s ease; }
+.workspace-progress::-moz-progress-bar { background: var(--primary); }
+
+/* Keyboard feedback is shared by all learning screens. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+#main-content { scroll-margin-top: 6rem; }
+.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(-200%); border: 2px solid var(--ring); border-radius: var(--radius); padding: 0.75rem 1rem; background: var(--background); color: var(--foreground); }
+.skip-link:focus { transform: translateY(0); }
+@media (pointer: coarse) {
+  :where(button, input, select, textarea) { min-height: 44px; }
+  button, a[data-slot="button"] { min-width: 44px; }
+}

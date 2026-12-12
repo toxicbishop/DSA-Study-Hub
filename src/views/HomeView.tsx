@@ -1,3 +1,4 @@
+import { Skeleton } from "../components/Skeleton";
 import { ArrowDown, FileText } from "lucide-react";
 import { InteractiveRoadmap } from "../components/InteractiveRoadmap";
 import { LiveStackDemo } from "../components/LiveStackDemo";
@@ -5,7 +6,7 @@ import { ProgramIndex } from "../components/ProgramIndex";
 import { PROGRAM_ROWS } from "../data/program-meta";
 import { NOTES } from "../data/constants";
 
-export function HomeView({ completedPrograms: completed = [] }: { completedPrograms?: string[] }) {
+export function HomeView({ completedPrograms: completed = [], ready }: { completedPrograms?: string[]; ready: boolean }) {
   const doneCount = PROGRAM_ROWS.filter((p) => completed.includes(p.id)).length;
   const pct = Math.round((doneCount / PROGRAM_ROWS.length) * 100);
 
@@ -48,7 +49,7 @@ export function HomeView({ completedPrograms: completed = [] }: { completedProgr
                   <dt className="text-[11px] uppercase tracking-widest text-muted-foreground">
                     {l}
                   </dt>
-                  <dd className="mt-1 font-display text-2xl font-semibold">{v}</dd>
+                  <dd className="mt-1 font-display text-2xl font-semibold">{l === "your progress" && !ready ? <Skeleton aria-label="Loading progress" className="h-8 w-12" /> : v}</dd>
                 </div>
               ))}
             </dl>
@@ -65,7 +66,7 @@ export function HomeView({ completedPrograms: completed = [] }: { completedProgr
               <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">Programs</h2>
             </div>
             <p className="font-mono text-sm text-muted-foreground">
-              {doneCount}/{PROGRAM_ROWS.length} done
+              {ready ? `${doneCount}/${PROGRAM_ROWS.length} done` : "Loading progress…"}
             </p>
           </div>
           <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-muted">

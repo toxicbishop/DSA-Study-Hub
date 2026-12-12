@@ -140,16 +140,16 @@ export const ProfileView = ({ user, onUpdate }: ProfileViewProps) => {
 
   if (!user) {
     return (
-      <div className="pt-32 pb-20 px-4 text-center">
+      <div className="py-8 px-4 text-center">
         <h2 className="text-2xl font-bold text-foreground">
-          Please sign in to view your profile.
+          Sign in to view and edit your account details.
         </h2>
       </div>
     );
   }
 
   return (
-    <section className="pt-32 pb-20 px-4 max-w-2xl mx-auto min-h-screen">
+    <section className="py-8 px-4 max-w-2xl mx-auto">
       <div className="bg-card rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700">
         {/* Header Overlay */}
         <div className="h-32 bg-gradient-to-r from-orange-400 to-orange-600 relative">
