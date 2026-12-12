@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import {
   inputClass, labelClass, Panel, StatusMessage, StepControls,
-  useStudyContext, type VisualizerProps,
-} from "./HanoiControls";
+  VisualizerLab,
+} from "./visualizers/shared";
 
 type Peg = "A" | "B" | "C";
 type Move = { disk: number; from: Peg; to: Peg };
@@ -20,7 +20,7 @@ function solve(count: number): Move[] {
   return moves;
 }
 
-export default function TowerOfHanoi({ program, onContext }: VisualizerProps) {
+export default function TowerOfHanoi() {
   const id = useId();
   const [count, setCount] = useState(3);
   const [speed, setSpeed] = useState(1000);
@@ -56,16 +56,23 @@ export default function TowerOfHanoi({ program, onContext }: VisualizerProps) {
     return () => clearTimeout(timer);
   }, [playing, step, moves.length, speed]);
 
-  useStudyContext(program, onContext, complete ? `${action} Puzzle complete.` : action,
-    `Disks: ${count}; moves: ${step}/${moves.length}; interval: ${speed} ms; pegs bottom to top: A=[${pegs.A.join(", ")}], B=[${pegs.B.join(", ")}], C=[${pegs.C.join(", ")}]`);
-
   const go = (next: number) => {
     setPlaying(false);
     setStep(Math.max(0, Math.min(moves.length, next)));
   };
 
   return (
-    <div className="space-y-4">
+    <VisualizerLab
+      action={complete ? `${action} Puzzle complete.` : action}
+      progress={{ step, total: moves.length + 1 }}
+      values={{
+        Disks: count,
+        Moves: `${step} of ${moves.length}`,
+        "Peg A": pegs.A.join(", ") || "Empty",
+        "Peg B": pegs.B.join(", ") || "Empty",
+        "Peg C": pegs.C.join(", ") || "Empty",
+      }}
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-count`} className={labelClass}>Disks</label>
@@ -144,6 +151,6 @@ export default function TowerOfHanoi({ program, onContext }: VisualizerProps) {
         Move one disk at a time. Never place a larger disk on a smaller one.
         Minimum moves: 2<sup>{count}</sup> − 1 = {moves.length}.
       </p>
-    </div>
+    </VisualizerLab>
   );
 }

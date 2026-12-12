@@ -1,93 +1,66 @@
-import '../src/index.css';
+import "../src/index.css";
 
-import type { AppProps } from 'next/app';
-import { Providers } from '../src/components/Providers';
-import { useState, useEffect, useCallback } from 'react';
-import { Navbar } from '../src/components/Navbar';
+import type { AppProps } from "next/app";
+import { Providers } from "../src/components/Providers";
+import { useState, useEffect, useCallback } from "react";
+import { Navbar } from "../src/components/Navbar";
 import Link from "next/link";
-import { type GoogleUser } from '../src/components/GoogleAuth';
-import { secureFetch } from '../src/utils/api';
-import { useRouter } from 'next/router';
+import { useLearnerProgress } from "../src/hooks/useLearnerProgress";
+import { Toaster, toast } from "sonner";
+import { useRouter } from "next/router";
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
   const [darkMode, setDarkMode] = useState(false);
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState("c");
-  const [completedPrograms, setCompletedPrograms] = useState<string[]>([]);
+  const {
+    user,
+    setUser,
+    applyAccount,
+    completedPrograms,
+    progressReady,
+    saving,
+    saveStatus,
+    toggleProgramComplete,
+  } = useLearnerProgress();
+  const [adminSession, setAdminSession] = useState(0);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [adminPassword, setAdminPassword] = useState("");
-  const [user, setUser] = useState<GoogleUser | null>(null);
+  const [themeReady, setThemeReady] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      setDarkMode(savedTheme === "dark");
-    } else {
-      setDarkMode(window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const systemDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    try {
+      const theme = localStorage.getItem("theme");
+      setDarkMode(theme ? theme === "dark" : systemDark);
+    } catch {
+      setDarkMode(systemDark);
     }
-
-    const savedCompleted = localStorage.getItem("completedPrograms");
-    if (savedCompleted) {
-      setCompletedPrograms(JSON.parse(savedCompleted));
-    }
-
-    const checkAuth = async () => {
-      try {
-        const res = await secureFetch("/api/proxy/auth/me");
-        const data = await res.json();
-        if (data.success && data.user) {
-          setUser(data.user);
-          if (data.user.completedPrograms?.length > 0) {
-            setCompletedPrograms(data.user.completedPrograms);
-            localStorage.setItem("completedPrograms", JSON.stringify(data.user.completedPrograms));
-          }
-        }
-      } catch (error: any) {
-        console.warn(`Auth check failed: ${error.message || "Network Error"}`);
-      }
-    };
-    checkAuth();
-
-
+    setThemeReady(true);
   }, []);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+    if (!themeReady) return;
+    document.documentElement.classList.toggle("dark", darkMode);
+    try {
+      localStorage.setItem("theme", darkMode ? "dark" : "light");
+    } catch {
+      // The theme still applies for this visit.
     }
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
+  }, [darkMode, themeReady]);
 
   const toggleTheme = () => setDarkMode(!darkMode);
 
-
-
-  const toggleProgramComplete = async (id: string) => {
-    const newCompleted = completedPrograms.includes(id)
-      ? completedPrograms.filter((p) => p !== id)
-      : [...completedPrograms, id];
-    setCompletedPrograms(newCompleted);
-    localStorage.setItem("completedPrograms", JSON.stringify(newCompleted));
-
-    if (user) {
-      try {
-        await secureFetch(`/api/proxy/users/progress`, {
-          method: "PUT",
-          body: JSON.stringify({ completedPrograms: newCompleted }),
-        });
-      } catch (error) {
-        console.error("Failed to sync progress:", error);
-      }
-    }
-  };
-
-  const handleProgramClick = useCallback((pid: string) => {
-    const view = pid.toLowerCase().replace(/\s/g, "");
-    router.push(`/program/${view}`);
-  }, [router]);
+  const handleProgramClick = useCallback(
+    (pid: string) => {
+      const view = pid.toLowerCase().replace(/\s/g, "");
+      router.push(`/program/${view}`);
+    },
+    [router],
+  );
 
   const navigateTo = (view: string) => {
     if (view.startsWith("program")) {
@@ -112,29 +85,42 @@ function MyApp({ Component, pageProps }: AppProps) {
       if (data.success) {
         setIsAdminModalOpen(false);
         setAdminPassword("");
-        router.push("/admin");
+        setAdminSession((value) => value + 1);
+        if (router.pathname !== "/admin") router.push("/admin");
+      } else {
+        toast.error("Admin sign-in failed");
       }
     } catch {
-      // error
+      toast.error("Could not reach the admin service");
     }
   };
-
 
   return (
     <Providers>
       <div className="grid-paper min-h-screen bg-background text-foreground">
-        <Navbar dark={darkMode} toggleTheme={toggleTheme}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Toaster theme={darkMode ? "dark" : "light"} position="bottom-right" />
+        <Navbar
+          dark={darkMode}
+          toggleTheme={toggleTheme}
           user={user}
-          onLogin={setUser}
-          onLogout={() => setUser(null)}
+          onLogin={applyAccount}
+          onLogout={() => applyAccount(null)}
         />
 
-        <main>
-          <Component 
-            {...pageProps} 
+        <main id="main-content" tabIndex={-1}>
+          <Component
+            {...pageProps}
             user={user}
             onLogin={setUser}
-            onLogout={() => setUser(null)}
+            onLogout={() => applyAccount(null)}
+            progressReady={progressReady}
+            saving={saving}
+            saveStatus={saveStatus}
+            adminSession={adminSession}
+            openAdminLogin={() => setIsAdminModalOpen(true)}
             completedPrograms={completedPrograms}
             toggleProgramComplete={toggleProgramComplete}
             selectedLanguage={selectedLanguage}
@@ -151,8 +137,11 @@ function MyApp({ Component, pageProps }: AppProps) {
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 font-mono text-xs text-muted-foreground sm:px-6">
             <span>DSA Study Hub · BCS304</span>
             <nav aria-label="Footer" className="flex flex-wrap gap-4">
-              <Link href="/about">About</Link><a href="mailto:pranavarun19@gmail.com">Contact</a>
-              <Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link>
+              <Link href="/about">About</Link>
+              <a href="mailto:pranavarun19@gmail.com">Contact</a>
+              <Link href="/terms">Terms</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/cookies">Cookies</Link>
               <button onClick={() => setIsAdminModalOpen(true)}>Admin</button>
             </nav>
           </div>
@@ -161,18 +150,29 @@ function MyApp({ Component, pageProps }: AppProps) {
         {isAdminModalOpen && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
-            style={{ background: 'rgba(0,0,0,0.8)' }}
+            style={{ background: "rgba(0,0,0,0.8)" }}
             onClick={() => setIsAdminModalOpen(false)}
           >
-            <div className="w-full max-w-sm rounded-md border bg-card p-6 shadow-sheet"
-              onClick={e => e.stopPropagation()}
+            <div
+              className="w-full max-w-sm rounded-md border bg-card p-6 shadow-sheet"
+              onClick={(e) => e.stopPropagation()}
             >
-              <h2 className="mb-5 font-display text-xl font-semibold">Admin access</h2>
-              <form onSubmit={handleAdminLogin} className="space-y-4">
+              <h2 className="mb-5 font-display text-xl font-semibold">
+                Admin access
+              </h2>
+              <form
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setIsAdminModalOpen(false);
+                }}
+                onSubmit={handleAdminLogin}
+                className="space-y-4"
+              >
                 <input
                   type="password"
                   value={adminPassword}
-                  onChange={e => setAdminPassword(e.target.value)}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  autoFocus
+                  aria-label="Admin password"
                   placeholder="Enter admin password"
                   className="w-full rounded-sm border bg-background px-3 py-2"
                 />

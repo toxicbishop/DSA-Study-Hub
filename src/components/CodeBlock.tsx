@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useState } from "react";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import c from "react-syntax-highlighter/dist/esm/languages/prism/c";
@@ -28,10 +29,16 @@ export const CodeBlock = ({
 }: CodeBlockProps) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+      toast.success("Code copied to clipboard");
+    } catch {
+      setCopied(false);
+      toast.error("Could not copy code", {description: "Select the code and copy it manually."});
+    }
   };
 
   return (
@@ -43,7 +50,7 @@ export const CodeBlock = ({
         <button
           onClick={handleCopy}
           className="rounded-sm border bg-card p-2 text-foreground hover:text-primary"
-          title="Copy code">
+          aria-label="Copy code" title="Copy code">
           {copied ? <Check size={16} /> : <Copy size={16} />}
         </button>
       </div>

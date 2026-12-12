@@ -9,7 +9,7 @@ afterEach(() => {
 
 describe("Tower of Hanoi", () => {
   it.each([3, 4, 5, 6])("moves %i disks legally and supports stepping back and resetting", count => {
-    render(<TowerOfHanoi program="Tower of Hanoi" onContext={() => {}} />);
+    render(<TowerOfHanoi />);
     fireEvent.change(screen.getByLabelText("Disks"), { target: { value: count } });
     const next = screen.getByRole("button", { name: "Next step" });
     const pegs: Record<string, number[]> = {
@@ -38,13 +38,16 @@ describe("Tower of Hanoi", () => {
 
   it("plays at the selected speed and pauses on request", () => {
     vi.useFakeTimers();
-    render(<TowerOfHanoi program="Tower of Hanoi" onContext={() => {}} />);
+    render(<TowerOfHanoi />);
     fireEvent.change(screen.getByLabelText("Playback speed"), { target: { value: 400 } });
     fireEvent.click(screen.getByRole("button", { name: "Play animation" }));
     act(() => vi.advanceTimersByTime(400));
     expect(screen.getByRole("status")).toHaveTextContent("Move 1: disk 1 from A to C.");
+    const state = screen.getByRole("complementary", { name: "Current state" });
+    expect(state).toHaveTextContent("Step 2 of 8");
     fireEvent.click(screen.getByRole("button", { name: "Pause animation" }));
     act(() => vi.advanceTimersByTime(2000));
     expect(screen.getByRole("status")).toHaveTextContent("Move 1:");
+    expect(state).toHaveTextContent("Step 2 of 8");
   });
 });
