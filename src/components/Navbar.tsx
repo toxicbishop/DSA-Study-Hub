@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
-import { Menu, Sun, Moon, CircleUserRound, Shield } from "lucide-react";
+import { Menu, Sun, Moon, CircleUserRound } from "lucide-react";
 import { GoogleAuth, type GoogleUser } from "./GoogleAuth";
 
 const tools = [
-  ["Learner profile", "/profile"], ["Admin dashboard", "/admin"],
+  ["Learner profile", "/profile"],
   ["Topic roadmap", "/#roadmap"], ["Pathfinding", "/visualizer"], ["Sorting", "/sorting"],
   ["Trees & graphs", "/tree-graph"], ["Knapsack", "/knapsack"], ["System design", "/system-design"],
   ["About", "/about"], ["Report an issue", "/report"],
@@ -42,7 +42,6 @@ export function Navbar({ dark, toggleTheme, user, onLogin, onLogout }: Props) {
           <Link href="/#programs" className="hidden rounded-sm px-3 py-2 hover:bg-muted sm:block">Programs</Link>
           <Link href="/#notes" className="hidden rounded-sm px-3 py-2 hover:bg-muted sm:block">Notes</Link>
           <Link href="/profile" title="Learner profile" aria-label="Learner profile" className="hidden size-11 place-items-center rounded-sm hover:bg-muted sm:grid"><CircleUserRound size={18} /></Link>
-          <Link href="/admin" title="Admin dashboard" aria-label="Admin dashboard" className="hidden size-11 place-items-center rounded-sm hover:bg-muted sm:grid"><Shield size={18} /></Link>
           <details ref={menu} className="relative" onKeyDown={e => {
             if (e.key === "Escape") {
               menu.current?.removeAttribute("open");

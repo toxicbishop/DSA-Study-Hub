@@ -30,17 +30,24 @@ export async function secureFetch(url: string, options: RequestInit = {}) {
   try {
     response = await fetch(requestUrl, defaultOptions);
   } catch (err: unknown) {
-    console.warn("[secureFetch] Network error for URL:", requestUrl, "-", err instanceof Error ? err.message : String(err));
+    if (!options.signal?.aborted) {
+      console.warn("[secureFetch] Network error for URL:", requestUrl, "-", err instanceof Error ? err.message : String(err));
+    }
     throw err;
   }
 
-  // If unauthorized, attempt to refresh the token
-  if (response.status === 403 || response.status === 401) {
+  // Only retry learner requests for which the proxy saw a refresh cookie.
+  if (
+    (response.status === 401 || response.status === 403) &&
+    response.headers.get("X-Session-Refresh") === "available" &&
+    !options.signal?.aborted
+  ) {
     const refreshRes = await fetch(
       `/api/proxy/auth/refresh`,
       {
         method: "POST",
         credentials: "include",
+        signal: options.signal,
         headers: {
           "X-XSRF-TOKEN": getCsrfToken() || "",
         },
@@ -48,7 +55,7 @@ export async function secureFetch(url: string, options: RequestInit = {}) {
     );
 
     if (refreshRes.ok) {
-      // Retry the original request
+      headers["X-XSRF-TOKEN"] = getCsrfToken() || "";
       response = await fetch(requestUrl, defaultOptions);
     }
   }

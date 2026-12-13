@@ -1,9 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import {
   BookOpen,
   LayoutDashboard,
   ArrowUpRight,
-  LockKeyhole,
   FileText,
 } from "lucide-react";
 import {
@@ -13,7 +13,6 @@ import {
   Content as TabsContent,
 } from "@radix-ui/react-tabs";
 import { toast } from "sonner";
-import { LoadingState } from "../components/LoadingState";
 import { Button } from "../components/Button";
 import {
   Workspace,
@@ -42,7 +41,7 @@ import { secureFetch } from "../utils/api";
 
 const API = "/api/proxy";
 
-interface Stats {
+export interface Stats {
   totalUsers: number;
   totalIssues: number;
   openIssues: number;
@@ -111,37 +110,37 @@ const tabs = [
 type AdminTab = (typeof tabs)[number]["id"];
 
 export function AdminDashboardView({
-  openAdminLogin,
+  stats,
+  onSessionEnd,
 }: {
-  openAdminLogin: () => void;
+  stats: Stats;
+  onSessionEnd: () => void;
 }) {
+  const router = useRouter();
   const [tab, setTab] = useState<AdminTab>("overview");
-  const [stats, setStats] = useState<Stats | null>(null);
   const [issues, setIssues] = useState<Issue[]>([]);
   const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [issuesLoading, setIssuesLoading] = useState(false);
   const [usersLoading, setUsersLoading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [usersPage, setUsersPage] = useState(1);
   const [usersTotalPages, setUsersTotalPages] = useState(1);
   const [loadError, setLoadError] = useState("");
-  const fetchStats = useCallback(async () => {
+  async function refreshStats() {
+    if (refreshing) return;
+    setRefreshing(true);
     try {
-      const res = await fetch(API + "/admin/stats", { credentials: "include" });
-      const data = res.ok ? await res.json() : null;
-      setStats(data?.success ? data.data : null);
+      await router.replace("/admin", undefined, { scroll: false });
     } catch {
-      setStats(null);
+      toast.error("Could not refresh admin statistics");
     } finally {
-      setLoading(false);
+      setRefreshing(false);
     }
-  }, []);
+  }
+
   useEffect(() => {
-    void fetchStats();
-  }, [fetchStats]);
-  useEffect(() => {
-    if (!stats || (tab !== "issues" && tab !== "users")) return;
+    if (tab !== "issues" && tab !== "users") return;
     const controller = new AbortController();
     const isUsers = tab === "users";
     const setPending = isUsers ? setUsersLoading : setIssuesLoading;
@@ -157,7 +156,7 @@ export function AdminDashboardView({
           signal: controller.signal,
         });
         if (response.status === 401 || response.status === 403) {
-          setStats(null);
+          if (!controller.signal.aborted) onSessionEnd();
           return;
         }
         const result = await response.json();
@@ -177,7 +176,7 @@ export function AdminDashboardView({
     }
     void loadRecords();
     return () => controller.abort();
-  }, [stats, tab, usersPage]);
+  }, [onSessionEnd, tab, usersPage]);
 
   const deleteIssue = async (id: string) => {
     if (!confirm("Delete this issue permanently?")) return;
@@ -187,10 +186,14 @@ export function AdminDashboardView({
         method: "DELETE",
         credentials: "include",
       });
+      if (res.status === 401 || res.status === 403) {
+        onSessionEnd();
+        return;
+      }
       if (!res.ok) throw new Error("Delete failed");
       setIssues((prev) => prev.filter((issue) => issue._id !== id));
       toast.success("Issue deleted");
-      void fetchStats();
+      void refreshStats();
     } catch {
       toast.error("Could not delete issue");
     } finally {
@@ -205,10 +208,9 @@ export function AdminDashboardView({
         credentials: "include",
       });
       if (!response.ok) throw new Error("Logout failed");
-      setStats(null);
-      setUsers([]);
-      setIssues([]);
-      setTab("overview");
+      onSessionEnd();
+      // Discard the authenticated page and its initial server-rendered props.
+      window.location.replace("/admin");
     } catch {
       toast.error("Could not sign out of the admin session");
     }
@@ -227,29 +229,12 @@ export function AdminDashboardView({
         title="The lab, at a glance."
         description="A clear view of your program library, learning resources and account connection."
         action={
-          stats ? (
-            <Button variant="outline" onClick={handleLogout}>
-              <LogOut />
-              Sign out of admin
-            </Button>
-          ) : (
-            <Button variant="outline" onClick={openAdminLogin}>
-              <LockKeyhole />
-              Admin sign in
-            </Button>
-          )
+          <Button variant="outline" onClick={handleLogout}>
+            <LogOut />
+            Sign out of admin
+          </Button>
         }
       />
-      {loading ? (
-        <LoadingState label="Checking admin session" />
-      ) : (
-        !stats && (
-          <p className="mb-8 border-l-2 border-state-progress bg-card p-4 text-sm">
-            Public catalog only. Sign in as an administrator to view learners,
-            issues, and server statistics.
-          </p>
-        )
-      )}
       <StatBand
         stats={[
           {
@@ -271,8 +256,8 @@ export function AdminDashboardView({
           },
           {
             label: "Registered learners",
-            value: stats ? String(stats.totalUsers) : "—",
-            detail: stats ? "Registered accounts" : "Admin connection required",
+            value: String(stats.totalUsers),
+            detail: "Registered accounts",
           },
         ]}
       />
@@ -296,21 +281,6 @@ export function AdminDashboardView({
         </TabsList>
         <TabsContent value={tab}>
           {tab === "catalog" && <ProgramCatalog />}
-          {!loading && !stats && (tab === "users" || tab === "issues") && (
-            <section>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-                <h2 className="font-display text-2xl font-semibold">
-                  {tab === "users" ? "Learner directory" : "Issue reports"}
-                </h2>
-                <span className="font-mono text-xs text-muted-foreground">
-                  Not connected
-                </span>
-              </div>
-              <p className="py-8 text-muted-foreground">
-                An authorized admin session is required to view these records.
-              </p>
-            </section>
-          )}
           {tab === "overview" && (
             <>
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -390,18 +360,18 @@ export function AdminDashboardView({
                       },
                       {
                         name: "Learner directory",
-                        status: stats ? "Connected" : "Not connected",
-                        ok: Boolean(stats),
+                        status: "Connected",
+                        ok: true,
                       },
                       {
                         name: "Issue reports",
-                        status: stats ? "Connected" : "Not connected",
-                        ok: Boolean(stats),
+                        status: "Connected",
+                        ok: true,
                       },
                       {
                         name: "Server statistics",
-                        status: stats ? "Connected" : "Not connected",
-                        ok: Boolean(stats),
+                        status: "Connected",
+                        ok: true,
                       },
                     ].map((item) => (
                       <div
@@ -456,11 +426,11 @@ export function AdminDashboardView({
               </section>
             </>
           )}
-          {loadError && stats && (tab === "users" || tab === "issues") ? (
+          {loadError && (tab === "users" || tab === "issues") ? (
             <p role="alert">{loadError}</p>
           ) : (
             <div className="mt-8">
-              {tab === "overview" && stats && (
+              {tab === "overview" && (
                 <div className="space-y-8">
                   {/* Stat Cards */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -598,19 +568,17 @@ export function AdminDashboardView({
 
                   {/* Refresh */}
                   <button
-                    onClick={() => {
-                      setLoading(true);
-                      fetchStats();
-                    }}
+                    onClick={refreshStats}
+                    disabled={refreshing}
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
-                    <RefreshCw size={14} /> Refresh Stats
+                    <RefreshCw size={14} /> {refreshing ? "Refreshing…" : "Refresh Stats"}
                   </button>
                 </div>
               )}
 
               {/* ── Issues Tab ── */}
-              {tab === "issues" && stats && (
+              {tab === "issues" && (
                 <div className="space-y-4">
                   {issuesLoading ? (
                     <div className="text-center py-20 text-muted-foreground">
@@ -691,7 +659,7 @@ export function AdminDashboardView({
               )}
 
               {/* ── Users Tab ── */}
-              {tab === "users" && stats && (
+              {tab === "users" && (
                 <div className="space-y-4">
                   {usersLoading ? (
                     <div className="text-center py-20 text-muted-foreground">
