@@ -29,8 +29,8 @@ export async function secureFetch(url: string, options: RequestInit = {}) {
   let response;
   try {
     response = await fetch(requestUrl, defaultOptions);
-  } catch (err: any) {
-    console.warn("[secureFetch] Network error for URL:", requestUrl, "-", err.message);
+  } catch (err: unknown) {
+    console.warn("[secureFetch] Network error for URL:", requestUrl, "-", err instanceof Error ? err.message : String(err));
     throw err;
   }
 
