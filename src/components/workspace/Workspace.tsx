@@ -31,14 +31,15 @@ export function Workspace({
             <CircleUserRound className="size-4" />
             Profile
           </Link>
-          <Link
-            href="/admin"
-            aria-current={section === "admin" ? "page" : undefined}
-            className={`inline-flex items-center gap-2 border-b-2 px-2 py-3 text-sm ${section === "admin" ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-          >
-            <Shield className="size-4" />
-            Admin
-          </Link>
+          {section === "admin" && (
+            <span
+              aria-current="page"
+              className="inline-flex items-center gap-2 border-b-2 border-primary px-2 py-3 text-sm text-primary"
+            >
+              <Shield className="size-4" />
+              Admin
+            </span>
+          )}
         </nav>
       </div>
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">

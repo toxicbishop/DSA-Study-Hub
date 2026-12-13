@@ -6,7 +6,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Navbar } from "../src/components/Navbar";
 import Link from "next/link";
 import { useLearnerProgress } from "../src/hooks/useLearnerProgress";
-import { Toaster, toast } from "sonner";
+import { Toaster } from "sonner";
 import { useRouter } from "next/router";
 
 function MyApp({ Component, pageProps }: AppProps) {
@@ -24,9 +24,6 @@ function MyApp({ Component, pageProps }: AppProps) {
     saveStatus,
     toggleProgramComplete,
   } = useLearnerProgress();
-  const [adminSession, setAdminSession] = useState(0);
-  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
-  const [adminPassword, setAdminPassword] = useState("");
   const [themeReady, setThemeReady] = useState(false);
 
   useEffect(() => {
@@ -72,29 +69,6 @@ function MyApp({ Component, pageProps }: AppProps) {
     }
   };
 
-  const handleAdminLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const res = await fetch(`/api/proxy/admin/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ password: adminPassword }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setIsAdminModalOpen(false);
-        setAdminPassword("");
-        setAdminSession((value) => value + 1);
-        if (router.pathname !== "/admin") router.push("/admin");
-      } else {
-        toast.error("Admin sign-in failed");
-      }
-    } catch {
-      toast.error("Could not reach the admin service");
-    }
-  };
-
   return (
     <Providers>
       <div className="grid-paper min-h-screen bg-background text-foreground">
@@ -119,8 +93,6 @@ function MyApp({ Component, pageProps }: AppProps) {
             progressReady={progressReady}
             saving={saving}
             saveStatus={saveStatus}
-            adminSession={adminSession}
-            openAdminLogin={() => setIsAdminModalOpen(true)}
             completedPrograms={completedPrograms}
             toggleProgramComplete={toggleProgramComplete}
             selectedLanguage={selectedLanguage}
@@ -142,50 +114,12 @@ function MyApp({ Component, pageProps }: AppProps) {
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/cookies">Cookies</Link>
-              <button onClick={() => setIsAdminModalOpen(true)}>Admin</button>
+              {router.pathname !== "/admin" && (
+                <Link href="/admin" prefetch={false}>Admin access</Link>
+              )}
             </nav>
           </div>
         </footer>
-
-        {isAdminModalOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
-            style={{ background: "rgba(0,0,0,0.8)" }}
-            onClick={() => setIsAdminModalOpen(false)}
-          >
-            <div
-              className="w-full max-w-sm rounded-md border bg-card p-6 shadow-sheet"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <h2 className="mb-5 font-display text-xl font-semibold">
-                Admin access
-              </h2>
-              <form
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setIsAdminModalOpen(false);
-                }}
-                onSubmit={handleAdminLogin}
-                className="space-y-4"
-              >
-                <input
-                  type="password"
-                  value={adminPassword}
-                  onChange={(e) => setAdminPassword(e.target.value)}
-                  autoFocus
-                  aria-label="Admin password"
-                  placeholder="Enter admin password"
-                  className="w-full rounded-sm border bg-background px-3 py-2"
-                />
-                <button
-                  type="submit"
-                  className="btn-cyber w-full justify-center"
-                >
-                  Authenticate
-                </button>
-              </form>
-            </div>
-          </div>
-        )}
       </div>
     </Providers>
   );

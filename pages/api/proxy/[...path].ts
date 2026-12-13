@@ -121,6 +121,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (response.status === 204) {
       return res.end();
     }
+
+    // Only the server can see HttpOnly cookies. Never expose the token itself.
+    const learnerRequest = urlPath === 'auth/me' || urlPath.startsWith('users/');
+    if (learnerRequest || urlPath.startsWith('admin/') || urlPath.startsWith('issues')) {
+      res.setHeader('Cache-Control', 'private, no-store');
+    }
+    res.removeHeader('X-Session-Refresh');
+    if (learnerRequest && req.cookies.refreshToken &&
+        (response.status === 401 || response.status === 403)) {
+      res.setHeader('X-Session-Refresh', 'available');
+    }
     
     // Handle binary responses safely
     const arrayBuffer = await response.arrayBuffer();
