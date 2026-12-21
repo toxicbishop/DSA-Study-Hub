@@ -70,8 +70,8 @@ importers:
         specifier: ^7.10.0
         version: 7.10.0
       mongoose:
-        specifier: ^9.13.4
-        version: 9.13.4
+        specifier: ^9.13.6
+        version: 9.13.6
       multer:
         specifier: ^2.5.0
         version: 2.5.0
@@ -380,8 +380,8 @@ packages:
   '@mongodb-js/saslprep@1.6.3':
     resolution: {integrity: sha512-aHGFvT95c82CoQ7hb6qXpz8Hcc5PJb3ZtQ+P01QDBbyQday0mjcrJPeNJOHCgWe0pGX0zKmKP+1mWi/I/BCX9Q==}
 
-  '@mongodb-js/saslprep@1.6.5':
-    resolution: {integrity: sha512-MTNAZgvIvwTvtlrO2kvvdbI2NsGwBsEvBgTOSu8QelLlqbILl5xu7HyketKDgbvfsKFVkCTbAbZrWZKEuJlJsw==}
+  '@mongodb-js/saslprep@1.6.6':
+    resolution: {integrity: sha512-8YBBSPM/akRk9Rw8UKWfI4v9vLsNVWq+93+Wp6eI4VW8gORXvht99dVQtAk7O5pX0YIxEMfXXi4XLIrJal7h6g==}
 
   '@napi-rs/wasm-runtime@1.2.4':
     resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
@@ -776,6 +776,10 @@ packages:
 
   bson@7.3.4:
     resolution: {integrity: sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==}
+    engines: {node: '>=20.19.0'}
+
+  bson@7.4.0:
+    resolution: {integrity: sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==}
     engines: {node: '>=20.19.0'}
 
   buffer-equal-constant-time@1.0.1:
@@ -1628,8 +1632,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.4:
-    resolution: {integrity: sha512-i7SGOvBc6eFxO/aDwNH8LpxFDXqcYPsmcQYuZ65xvYW2n5HILHGjj9HRICzqa5S7eHN3aPdmY1dDP3feGMHGdw==}
+  mongoose@9.13.6:
+    resolution: {integrity: sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -2516,7 +2520,7 @@ snapshots:
     dependencies:
       sparse-bitfield: 3.0.3
 
-  '@mongodb-js/saslprep@1.6.5':
+  '@mongodb-js/saslprep@1.6.6':
     dependencies:
       sparse-bitfield: 3.0.3
 
@@ -2869,6 +2873,8 @@ snapshots:
       node-int64: 0.4.0
 
   bson@7.3.4: {}
+
+  bson@7.4.0: {}
 
   buffer-equal-constant-time@1.0.1: {}
 
@@ -3834,11 +3840,11 @@ snapshots:
 
   mongodb@7.9.1:
     dependencies:
-      '@mongodb-js/saslprep': 1.6.5
-      bson: 7.3.4
+      '@mongodb-js/saslprep': 1.6.6
+      bson: 7.4.0
       mongodb-connection-string-url: 7.0.3
 
-  mongoose@9.13.4:
+  mongoose@9.13.6:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
