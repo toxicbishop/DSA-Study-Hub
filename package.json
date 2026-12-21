@@ -45,7 +45,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "jsdom": "^31.2.0",
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.18",
     "png-to-ico": "^3.0.1",
     "postcss": "^8.5.33",
     "sharp": "^0.35.6",
@@ -56,7 +56,7 @@
     "vitest": "^5.1.1"
   },
   "overrides": {
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.18",
     "cookie": "^0.7.0",
     "postcss": "^8.5.33",
     "postcss-selector-parser": ">=6.1.5",
@@ -69,7 +69,7 @@
     "cross-spawn": "^7.1.0"
   },
   "resolutions": {
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.18",
     "cookie": "^0.7.0",
     "postcss": "^8.5.33",
     "postcss-selector-parser": ">=6.1.5",
