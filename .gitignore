@@ -42,6 +42,10 @@ Thumbs.db
 .next/
 out/
 
+# OpenNext / Cloudflare
+.open-next/
+.wrangler/
+
 # Build artifacts
 build/
 .cache/
