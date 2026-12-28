@@ -77,8 +77,8 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0
       nodemailer:
-        specifier: ^10.6.7
-        version: 10.6.7
+        specifier: ^11.2.0
+        version: 11.2.0
     devDependencies:
       jest:
         specifier: ^30.5.2
@@ -1679,8 +1679,8 @@ packages:
     resolution: {integrity: sha512-kQK9LGGFiHtrWiNhZtA7Qbw17AQz+dmsEKODRIVTXA9+e5MS/2gZEBhYJt13GrAz5/IOZKddH/0Z3TP/Zgo+yw==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.7:
-    resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
+  nodemailer@11.2.0:
+    resolution: {integrity: sha512-JZ4P/tTPelOob20ST41L/4VxkE8PST2lAgTSPsWds0mzy0tT/k3gT7tQiAYrhT72YHIY5wgx4qGGNM/pQgT6Tg==}
     engines: {node: '>=20.0.0'}
 
   nodemon@3.1.14:
@@ -3882,7 +3882,7 @@ snapshots:
 
   node-releases@2.0.57: {}
 
-  nodemailer@10.6.7: {}
+  nodemailer@11.2.0: {}
 
   nodemon@3.1.14:
     dependencies:
