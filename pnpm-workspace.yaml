@@ -9,14 +9,15 @@ packages:
   - "!server"
 
 overrides:
-  minimatch: "^11.0.18"
+  minimatch: "^11.0.25"
   cookie: "^0.7.0"
   postcss: "^8.5.35"
   postcss-selector-parser: ">=6.1.5"
   fast-uri: ">=4.2.3"
-  vite: ">=8.4.4"
+  vite: ">=8.4.6"
   js-yaml: ">=4.3.2"
   undici: "^7.29.0"
   sharp: "^0.35.6"
   brace-expansion: ">=5.0.12"
   cross-spawn: "^7.1.0"
+  terser: ">=5.51.3"
